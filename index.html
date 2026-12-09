@@ -158,7 +158,7 @@
                     PEJABAT PENDIDIKAN DAERAH BENTONG
                 </span>
                 <h1 class="text-lg sm:text-xl font-extrabold mt-2 tracking-tight">Dashboard Prasekolah Bentong</h1>
-                <p class="text-xs text-blue-200 mt-0.5">Unit Pemulihan Khas &amp; Prasekolah</p>
+                <p class="text-xs text-blue-200 mt-0.5">Unit Pemulihan Khas (PIC Prasekolah Pembelajaran)</p>
             </div>
 
             <!-- Penukar Tab Log Masuk: Guru DELIMa vs Admin PPD -->
@@ -177,55 +177,51 @@
             <form id="form-login-guru" onsubmit="handleGuruLogin(event)" class="p-6 space-y-4">
                 <div class="bg-blue-50 border border-blue-100 rounded-xl p-3 text-xs text-blue-900 flex items-start gap-2.5">
                     <i data-lucide="info" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
-                    <span>Sila masukkan <strong>Emel DELIMa rasmi KPM</strong> anda (cth: <code>g-xxxxxxx@moe-dl.edu.my</code> atau <code>nama@moe-dl.edu.my</code>) untuk meneroka dashboard dan memuat turun sijil anda.</span>
+                    <span>Sila masukkan <strong>Emel DELIMa rasmi KPM</strong> anda (cth: <code>g-xxxxxxx@moe-dl.edu.my</code>) dan <strong>kata laluan</strong> masing-masing untuk meneroka dashboard dan memuat turun sijil anda.</span>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Emel DELIMa (@moe-dl.edu.my) *</label>
-                    <div class="relative">
-                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                            <i data-lucide="mail" class="w-4 h-4 text-slate-400"></i>
-                        </div>
-                        <input type="email" id="login-delima-email" required placeholder="cth: cynthia.yong@moe-dl.edu.my" 
-                            class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
-                    </div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Emel DELIMa Guru *</label>
+                    <input type="email" id="login-delima-email" required placeholder="cth: g-24143207@moe-dl.edu.my"
+                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white">
                 </div>
 
-                <!-- Pilihan Pantas Emel Guru Sedia Ada (Memudahkan Ujian & Akses Pantas) -->
                 <div>
-                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Atau Pilih Cepat Dari Direktori Guru DELIMa:</label>
-                    <select id="login-quick-guru-select" onchange="if(this.value) document.getElementById('login-delima-email').value = this.value" 
-                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="">-- Pilih emel DELIMa guru berdaftar --</option>
-                    </select>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Kata Laluan Emel DELIMa / Akaun Guru *</label>
+                    <input type="password" id="login-delima-password" required minlength="4" placeholder="Masukkan kata laluan anda"
+                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white">
                 </div>
 
                 <div id="login-guru-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl p-2.5"></div>
 
-                <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-md flex items-center justify-center gap-2 transition">
+                <button type="submit" class="w-full py-3 bg-blue-900 hover:bg-blue-950 text-white text-xs font-extrabold rounded-xl shadow-md flex items-center justify-center gap-2 transition">
                     <i data-lucide="log-in" class="w-4 h-4"></i>
-                    <span>Masuk Sebagai Guru Prasekolah</span>
+                    <span>Masuk Ke Dashboard Guru</span>
                 </button>
             </form>
 
-            <!-- Borang 2: Log Masuk Admin PPD Bentong -->
+            <!-- Borang 2: Log Masuk Admin PPD (Seperti Asal) -->
             <form id="form-login-admin" onsubmit="handleAdminLogin(event)" class="hidden p-6 space-y-4">
-                <div class="bg-amber-50 border border-amber-200/80 rounded-xl p-3 text-xs text-amber-950 flex items-start gap-2.5">
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-950 flex items-start gap-2.5">
                     <i data-lucide="lock" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
                     <span>Ruangan ini dikhaskan untuk <strong>Pegawai / Urus Setia PPD Bentong</strong> bagi mengurus data PLC, Direktori Guru, Bengkel, dan Penjanaan Sijil Pukal.</span>
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">ID / Emel Rasmi Pegawai PPD *</label>
-                    <input type="text" id="login-admin-id" required value="admin.prasekolah@moe.gov.my" placeholder="admin.prasekolah@moe.gov.my" 
+                    <input type="email" id="login-admin-id" required placeholder="admin.prasekolah@moe.gov.my"
                         class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Kata Laluan Admin PPD *</label>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="block text-xs font-bold text-slate-700">Kata Laluan Admin PPD *</label>
+                        <button type="button" onclick="toggleForgotAdminPassword(true)" class="text-[11px] font-semibold text-blue-700 hover:text-blue-900 hover:underline">
+                            Lupa kata laluan?
+                        </button>
+                    </div>
                     <input type="password" id="login-admin-pass" required placeholder="Masukkan kata laluan admin" 
                         class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white">
-                    <p class="text-[11px] text-slate-400 mt-1">Kata laluan lalai: <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-700 font-semibold">bentong2026</code> (boleh ditukar di tab Tetapan)</p>
                 </div>
 
                 <div id="login-admin-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl p-2.5"></div>
@@ -235,965 +231,58 @@
                     <span>Log Masuk Pentadbir (Admin PPD)</span>
                 </button>
             </form>
-        </div>
-    </div>
 
-    <!-- Header Rasmi PPD Bentong -->
-    <header class="bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-900 text-white shadow-lg sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-                <!-- Identiti Agensi & Logo Rasmi PPD Bentong -->
-                <div class="flex items-center gap-3.5 sm:gap-4">
-                    <div class="bg-white p-1.5 sm:p-2 rounded-2xl shadow-md border border-white/40 shrink-0 flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 overflow-hidden">
-                        <img id="header-agency-logo" 
-                             src="https://lh3.googleusercontent.com/d/1ASo9AKGhT872yIM3OyRf9nyQb-4Yqdxh" 
-                             alt="Logo Rasmi PPD Bentong" 
-                             onerror="handleLogoError(this)"
-                             class="w-full h-full object-contain">
-                        <i id="header-logo-fallback-icon" data-lucide="graduation-cap" class="w-8 h-8 text-blue-900 hidden"></i>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <span class="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-amber-400 text-blue-950 rounded-full shadow-xs">
-                                PEJABAT PENDIDIKAN DAERAH BENTONG
-                            </span>
-                            <span class="text-xs text-blue-200 font-medium">Unit Pemulihan Khas & Prasekolah</span>
-                        </div>
-                        <h1 class="text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-white mt-1">
-                            Dashboard Prasekolah Daerah Bentong
-                        </h1>
-                    </div>
+            <!-- Borang 3: Tetapan Semula Kata Laluan Admin PPD (Jika Terlupa) -->
+            <form id="form-reset-admin" onsubmit="handleResetAdminPassword(event)" class="hidden p-6 space-y-4">
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-blue-950 flex items-start gap-2.5">
+                    <i data-lucide="key-round" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
+                    <span>Masukkan <strong>Kod Pusat PPD Bentong</strong> untuk menetapkan kata laluan baharu Admin PPD.</span>
                 </div>
 
-                <!-- Kawalan Penapis Global, Carian & Status Sesi Pengguna -->
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-wrap">
-                    <!-- Penapis Zon -->
-                    <div class="relative">
-                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                            <i data-lucide="map-pin" class="w-4 h-4 text-blue-300"></i>
-                        </div>
-                        <select id="global-zon-filter" onchange="applyGlobalFilters()" 
-                            class="w-full sm:w-44 pl-9 pr-8 py-2 bg-white/10 hover:bg-white/15 border border-white/20 rounded-xl text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-amber-400 transition appearance-none cursor-pointer">
-                            <option value="ALL" class="text-slate-900">Semua Zon (Bentong)</option>
-                            <option value="ZON BANDAR" class="text-slate-900">ZON BANDAR</option>
-                            <option value="ZON BILUT" class="text-slate-900">ZON BILUT</option>
-                            <option value="ZON PELANGAI" class="text-slate-900">ZON PELANGAI</option>
-                            <option value="ZON KARAK" class="text-slate-900">ZON KARAK</option>
-                        </select>
-                        <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none">
-                            <i data-lucide="chevron-down" class="w-4 h-4 text-blue-300"></i>
-                        </div>
-                    </div>
-
-                    <!-- Carian Pantas -->
-                    <div class="relative">
-                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                            <i data-lucide="search" class="w-4 h-4 text-blue-300"></i>
-                        </div>
-                        <input type="text" id="global-search" oninput="applyGlobalFilters()" 
-                            placeholder="Cari tajuk, guru, sekolah..." 
-                            class="w-full sm:w-52 pl-9 pr-4 py-2 bg-white/10 hover:bg-white/15 border border-white/20 rounded-xl text-xs sm:text-sm text-white placeholder-blue-200/70 focus:outline-none focus:ring-2 focus:ring-amber-400 transition">
-                    </div>
-
-                    <!-- Lencana Pengguna & Butang Log Keluar -->
-                    <div class="flex items-center justify-between sm:justify-start gap-2 bg-white/10 border border-white/20 rounded-xl px-3 py-1.5">
-                        <div class="flex items-center gap-2 min-w-0">
-                            <span id="session-role-badge" class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-md bg-emerald-400 text-slate-950 shrink-0">
-                                GURU DELIMa
-                            </span>
-                            <span id="session-user-email" class="text-xs font-medium text-blue-100 truncate max-w-[140px]">
-                                guru@moe-dl.edu.my
-                            </span>
-                        </div>
-                        <button onclick="logoutSession()" title="Log Keluar / Tukar Akaun" class="p-1.5 bg-red-500/80 hover:bg-red-500 text-white rounded-lg text-xs font-semibold flex items-center gap-1 transition shrink-0">
-                            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-                            <span class="hidden sm:inline">Keluar</span>
-                        </button>
-                    </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Kod Pengesahan PPD Bentong *</label>
+                    <input type="text" id="reset-admin-verify-code" required placeholder="Masukkan kod pengesahan agensi" 
+                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white">
                 </div>
-            </div>
-        </div>
 
-        <!-- Bar Navigasi Tab -->
-        <nav class="bg-white text-slate-600 border-b border-slate-200 shadow-sm overflow-x-auto">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-1 sm:space-x-2 min-w-max">
-                <button onclick="switchTab('ringkasan')" id="tab-ringkasan" class="tab-btn tab-active flex items-center gap-2 px-4 py-3.5 text-sm transition rounded-t-lg">
-                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-                    <span>Ringkasan & Analitik</span>
-                </button>
-                <button onclick="switchTab('plc')" id="tab-plc" class="tab-btn flex items-center gap-2 px-4 py-3.5 text-sm font-medium hover:text-blue-700 hover:bg-slate-50 transition rounded-t-lg">
-                    <i data-lucide="users" class="w-4 h-4"></i>
-                    <span>Rekod PLC Daerah</span>
-                    <span id="badge-plc-count" class="ml-1 px-2 py-0.5 text-xs bg-blue-100 text-blue-800 rounded-full font-semibold">16</span>
-                </button>
-                <button onclick="switchTab('guru')" id="tab-guru" class="tab-btn flex items-center gap-2 px-4 py-3.5 text-sm font-medium hover:text-blue-700 hover:bg-slate-50 transition rounded-t-lg">
-                    <i data-lucide="contact" class="w-4 h-4"></i>
-                    <span>Direktori Guru Prasekolah</span>
-                    <span id="badge-guru-count" class="ml-1 px-2 py-0.5 text-xs bg-emerald-100 text-emerald-800 rounded-full font-semibold">5</span>
-                </button>
-                <button onclick="switchTab('bengkel')" id="tab-bengkel" class="tab-btn flex items-center gap-2 px-4 py-3.5 text-sm font-medium hover:text-blue-700 hover:bg-slate-50 transition rounded-t-lg">
-                    <i data-lucide="presentation" class="w-4 h-4"></i>
-                    <span>Rekod Bengkel & LDP</span>
-                    <span id="badge-bengkel-count" class="ml-1 px-2 py-0.5 text-xs bg-amber-100 text-amber-800 rounded-full font-semibold">3</span>
-                </button>
-                <button onclick="switchTab('meet')" id="tab-meet" class="tab-btn flex items-center gap-2 px-4 py-3.5 text-sm font-medium hover:text-blue-700 hover:bg-slate-50 transition rounded-t-lg">
-                    <i data-lucide="video" class="w-4 h-4 text-emerald-600"></i>
-                    <span>Google Meet & Bilik Maya</span>
-                    <span id="badge-meet-count" class="ml-1 px-2 py-0.5 text-xs bg-emerald-100 text-emerald-800 rounded-full font-semibold">2</span>
-                </button>
-                <button onclick="switchTab('sijil')" id="tab-sijil" class="tab-btn flex items-center gap-2 px-4 py-3.5 text-sm font-medium hover:text-blue-700 hover:bg-slate-50 transition rounded-t-lg">
-                    <i data-lucide="award" class="w-4 h-4 text-amber-600"></i>
-                    <span>Sijil & Penghargaan</span>
-                    <span id="badge-sijil-count" class="ml-1 px-2 py-0.5 text-xs bg-purple-100 text-purple-800 rounded-full font-semibold">12</span>
-                </button>
-                <button onclick="switchTab('tetapan')" id="tab-tetapan" class="tab-btn admin-only flex items-center gap-2 px-4 py-3.5 text-sm font-medium hover:text-blue-700 hover:bg-slate-50 transition rounded-t-lg">
-                    <i data-lucide="database-backup" class="w-4 h-4 text-amber-600"></i>
-                    <span>Tetapan & Kemas Kini Data (Admin)</span>
-                </button>
-            </div>
-        </nav>
-    </header>
-
-    <!-- Kandungan Utama -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-
-        <!-- ========================================== -->
-        <!-- TAB 1: RINGKASAN & ANALITIK                -->
-        <!-- ========================================== -->
-        <section id="view-ringkasan" class="tab-view space-y-6">
-            <!-- Banner Pautan Pantas Google Meet (Jika ada sesi aktif/terkini) -->
-            <div id="ringkasan-meet-banner" class="bg-gradient-to-r from-emerald-900 via-teal-900 to-blue-950 text-white rounded-2xl p-4 sm:p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-emerald-500/30">
-                <div class="flex items-center gap-3.5">
-                    <div class="w-11 h-11 rounded-2xl bg-emerald-400/20 border border-emerald-300/30 flex items-center justify-center shrink-0">
-                        <i data-lucide="video" class="w-6 h-6 text-emerald-300"></i>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-emerald-400 text-slate-950 rounded-full">
-                                <span class="w-1.5 h-1.5 rounded-full bg-slate-950 animate-ping"></span> BILIK MAYA PPD BENTONG
-                            </span>
-                            <span id="banner-meet-date" class="text-xs text-emerald-200 font-medium">-</span>
-                        </div>
-                        <h3 id="banner-meet-title" class="text-sm sm:text-base font-bold mt-1">Taklimat & Perbincangan Prasekolah Daerah Bentong</h3>
-                    </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Kata Laluan Baharu *</label>
+                    <input type="password" id="reset-admin-new-pass" required minlength="6" placeholder="Minimum 6 aksara" 
+                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white">
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
-                    <a id="banner-meet-join-btn" href="https://meet.google.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold rounded-xl shadow-sm transition flex items-center gap-1.5">
-                        <i data-lucide="video" class="w-4 h-4"></i>
-                        <span>Sertai Google Meet</span>
-                    </a>
-                    <button onclick="switchTab('meet')" class="px-3.5 py-2.5 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold rounded-xl transition">
-                        Semua Jadual
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Sahkan Kata Laluan Baharu *</label>
+                    <input type="password" id="reset-admin-confirm-pass" required minlength="6" placeholder="Taip semula kata laluan baharu" 
+                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white">
+                </div>
+
+                <div id="reset-admin-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl p-2.5"></div>
+
+                <div class="flex items-center gap-2 pt-1">
+                    <button type="button" onclick="toggleForgotAdminPassword(false)" class="w-1/3 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">
+                        Kembali
                     </button>
-                </div>
-            </div>
-
-            <!-- Banner Status Penapis -->
-            <div id="filter-banner" class="hidden bg-blue-50 border border-blue-200 rounded-xl px-4 py-3 flex items-center justify-between">
-                <div class="flex items-center gap-2 text-sm text-blue-800">
-                    <i data-lucide="filter" class="w-4 h-4 text-blue-600"></i>
-                    <span>Paparan ditapis mengikut: <strong id="active-filter-label">Semua Zon</strong></span>
-                </div>
-                <button onclick="resetFilters()" class="text-xs font-semibold text-blue-700 hover:text-blue-900 underline">
-                    Set Semula Penapis
-                </button>
-            </div>
-
-            <!-- Kad KPI Utama -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-                <!-- KPI 1: Jumlah Sesi PLC -->
-                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Jumlah Sesi PLC Sah</p>
-                            <h3 id="kpi-total-plc" class="text-3xl font-extrabold text-slate-900 mt-1">16</h3>
-                        </div>
-                        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
-                            <i data-lucide="book-open-check" class="w-6 h-6"></i>
-                        </div>
-                    </div>
-                    <div class="mt-3 flex items-center text-xs text-emerald-600 font-medium">
-                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5 mr-1"></i>
-                        <span>Rekod ujian telah ditapis automatik</span>
-                    </div>
-                </div>
-
-                <!-- KPI 2: Zon Aktif -->
-                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Zon Prasekolah Aktif</p>
-                            <h3 id="kpi-total-zon" class="text-3xl font-extrabold text-slate-900 mt-1">4</h3>
-                        </div>
-                        <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-                            <i data-lucide="map" class="w-6 h-6"></i>
-                        </div>
-                    </div>
-                    <div class="mt-3 text-xs text-slate-500">
-                        Bandar, Bilut, Pelangai & Karak
-                    </div>
-                </div>
-
-                <!-- KPI 3: Purata Kehadiran -->
-                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Purata Kehadiran PLC</p>
-                            <h3 id="kpi-avg-attendance" class="text-3xl font-extrabold text-slate-900 mt-1">11 <span class="text-base font-medium text-slate-500">guru/sesi</span></h3>
-                        </div>
-                        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                            <i data-lucide="user-check" class="w-6 h-6"></i>
-                        </div>
-                    </div>
-                    <div id="kpi-attendance-rate" class="mt-3 text-xs text-emerald-600 font-medium">
-                        92.3% kadar penyertaan zon
-                    </div>
-                </div>
-
-                <!-- KPI 4: Bengkel & LDP -->
-                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Bengkel & LDP Daerah</p>
-                            <h3 id="kpi-total-bengkel" class="text-3xl font-extrabold text-slate-900 mt-1">3</h3>
-                        </div>
-                        <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
-                            <i data-lucide="award" class="w-6 h-6"></i>
-                        </div>
-                    </div>
-                    <div class="mt-3 text-xs text-slate-500">
-                        Kurikulum 2026 & Intervensi Awal
-                    </div>
-                </div>
-            </div>
-
-            <!-- Bahagian Graf Analitik -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <!-- Carta Palang: Bilangan PLC Mengikut Zon -->
-                <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
-                    <div class="flex items-center justify-between mb-4">
-                        <div>
-                            <h3 class="text-base font-bold text-slate-900">Pelaksanaan PLC Mengikut Zon</h3>
-                            <p class="text-xs text-slate-500">Bilangan sesi perkongsian profesional yang direkodkan mengikut zon di Bentong</p>
-                        </div>
-                        <span class="px-2.5 py-1 text-xs font-medium bg-slate-100 text-slate-600 rounded-lg">Tahun 2026</span>
-                    </div>
-                    <div class="relative h-64 w-full">
-                        <canvas id="chartZonPLC"></canvas>
-                    </div>
-                </div>
-
-                <!-- Carta Donat: Mod Pelaksanaan -->
-                <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
-                    <div>
-                        <h3 class="text-base font-bold text-slate-900">Mod Pelaksanaan PLC</h3>
-                        <p class="text-xs text-slate-500">Perbandingan sesi Bersemuka vs Dalam Talian (Google Meet/Online)</p>
-                    </div>
-                    <div class="relative h-52 w-full my-2 flex items-center justify-center">
-                        <canvas id="chartModPLC"></canvas>
-                    </div>
-                    <div id="mod-summary-text" class="text-xs text-center text-slate-500 bg-slate-50 py-2 px-3 rounded-xl">
-                        Kebanyakan PLC dijalankan secara bersemuka di sekolah/PKG.
-                    </div>
-                </div>
-            </div>
-
-            <!-- Ringkasan PLC Terkini & Direktori Ketua Zon -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <!-- 5 Rekod PLC Terkini -->
-                <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-                    <div class="p-5 border-b border-slate-100 flex items-center justify-between">
-                        <div>
-                            <h3 class="text-base font-bold text-slate-900">Sesi PLC Terkini Daerah Bentong</h3>
-                            <p class="text-xs text-slate-500">Klik pada mana-mana sesi untuk melihat rumusan penuh & pautan OPR PDF</p>
-                        </div>
-                        <button onclick="switchTab('plc')" class="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1">
-                            <span>Lihat Semua</span>
-                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                        </button>
-                    </div>
-                    <div id="recent-plc-list" class="divide-y divide-slate-100">
-                        <!-- Dijana melalui JS -->
-                    </div>
-                </div>
-
-                <!-- Kad Ketua Zon Prasekolah -->
-                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col">
-                    <div class="p-5 border-b border-slate-100 flex items-center justify-between">
-                        <div>
-                            <h3 class="text-base font-bold text-slate-900">Penyelaras / Ketua PLC Zon</h3>
-                            <p class="text-xs text-slate-500">Rujukan utama komunikasi peringkat zon</p>
-                        </div>
-                        <button onclick="switchTab('guru')" class="text-xs font-semibold text-blue-600 hover:text-blue-800">
-                            Direktori
-                        </button>
-                    </div>
-                    <div id="zon-leaders-list" class="p-4 space-y-3 flex-1 overflow-y-auto">
-                        <!-- Dijana melalui JS -->
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- TAB 2: REKOD PLC DAERAH                    -->
-        <!-- ========================================== -->
-        <section id="view-plc" class="tab-view hidden space-y-6">
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h2 class="text-lg font-bold text-slate-900">Senarai Pelaksanaan PLC Prasekolah Daerah Bentong</h2>
-                    <p class="text-xs text-slate-500">Rekod perkongsian profesional mengikut zon beserta pautan laporan OPR PDF.</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2.5">
-                    <select id="plc-mod-filter" onchange="renderPLCTable()" class="px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700">
-                        <option value="ALL">Semua Mod Pelaksanaan</option>
-                        <option value="BERSEMUKA">Bersemuka</option>
-                        <option value="DALAM TALIAN">Dalam Talian (Meet/Online)</option>
-                    </select>
-                    <button onclick="openAddPLCModal()" class="admin-only inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-xs transition">
-                        <i data-lucide="plus" class="w-4 h-4"></i>
-                        <span>Tambah Rekod PLC</span>
+                    <button type="submit" class="w-2/3 py-2.5 bg-blue-900 hover:bg-blue-950 text-white text-xs font-extrabold rounded-xl shadow-md transition">
+                        Tetapkan Kata Laluan
                     </button>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                                <th class="py-3.5 px-4">Tarikh</th>
-                                <th class="py-3.5 px-4">Zon</th>
-                                <th class="py-3.5 px-4">Tajuk &amp; Fokus PLC</th>
-                                <th class="py-3.5 px-4">Tempat / Medium</th>
-                                <th class="py-3.5 px-4">Ketua PLC</th>
-                                <th class="py-3.5 px-4 text-center">Kehadiran</th>
-                                <th class="py-3.5 px-4 text-right">Tindakan / OPR</th>
-                            </tr>
-                        </thead>
-                        <tbody id="plc-table-body" class="divide-y divide-slate-100 text-sm">
-                            <!-- Dijana melalui JS -->
-                        </tbody>
-                    </table>
-                </div>
-                <div id="plc-empty-state" class="hidden p-10 text-center text-sm text-slate-500">
-                    Tiada rekod PLC sepadan dengan carian atau penapis semasa.
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- TAB 3: DIREKTORI GURU PRASEKOLAH           -->
-        <!-- ========================================== -->
-        <section id="view-guru" class="tab-view hidden space-y-6">
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h2 class="text-lg font-bold text-slate-900">Direktori Guru Prasekolah &amp; Ketua Zon</h2>
-                    <p class="text-xs text-slate-500">Senarai guru prasekolah daerah Bentong bagi penyelarasan aktiviti dan sijil digital.</p>
-                </div>
-                <button onclick="openAddGuruModal()" class="admin-only inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-xs transition">
-                    <i data-lucide="user-plus" class="w-4 h-4"></i>
-                    <span>Tambah Guru Prasekolah</span>
-                </button>
-            </div>
-            <div id="guru-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <!-- Dijana melalui JS -->
-            </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- TAB 4: REKOD BENGKEL & LDP                 -->
-        <!-- ========================================== -->
-        <section id="view-bengkel" class="tab-view hidden space-y-6">
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h2 class="text-lg font-bold text-slate-900">Rekod Bengkel, Kursus &amp; LDP Daerah</h2>
-                    <p class="text-xs text-slate-500">Takwim dan arkib kursus/bengkel anjuran Unit Pemulihan Khas &amp; Prasekolah PPD Bentong.</p>
-                </div>
-                <button onclick="openAddBengkelModal()" class="admin-only inline-flex items-center gap-1.5 px-4 py-2 bg-amber-500 hover:bg-amber-400 text-blue-950 text-xs font-extrabold rounded-xl shadow-xs transition">
-                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                    <span>Tambah Rekod Bengkel</span>
-                </button>
-            </div>
-            <div id="bengkel-list" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <!-- Dijana melalui JS -->
-            </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- TAB 4B: GOOGLE MEET & BILIK MAYA (TETAP)   -->
-        <!-- ========================================== -->
-        <section id="view-meet" class="tab-view hidden space-y-6">
-            <!-- Kad Pautan Tetap Utama PPD Bentong -->
-            <div class="bg-gradient-to-r from-emerald-950 via-teal-900 to-blue-950 text-white rounded-2xl p-6 shadow-md border border-emerald-500/30">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-                    <div class="space-y-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider bg-emerald-400 text-slate-950 rounded-full">
-                            PAUTAN TETAP RASMI PPD BENTONG
-                        </span>
-                        <h2 id="perm-meet-display-name" class="text-xl font-extrabold">Bilik Mesyuarat Maya Prasekolah &amp; Pemulihan Khas PPD Bentong</h2>
-                        <p class="text-xs text-emerald-100/90">Gunakan satu pautan tetap ini untuk semua sesi mesyuarat, bimbingan, dan taklimat dalam talian bersama guru prasekolah.</p>
-                        <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-xl px-3 py-1.5 text-xs font-mono text-emerald-200 break-all">
-                            <i data-lucide="link" class="w-3.5 h-3.5 shrink-0"></i>
-                            <span id="perm-meet-display-url">https://meet.google.com</span>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                        <a id="perm-meet-join-btn" href="https://meet.google.com" target="_blank" rel="noopener noreferrer" class="px-5 py-3 bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold rounded-xl shadow transition flex items-center gap-2">
-                            <i data-lucide="video" class="w-4 h-4"></i>
-                            <span>Masuk Bilik Google Meet</span>
-                        </a>
-                        <button type="button" onclick="copyPermanentMeetInvite()" class="px-4 py-3 bg-white/15 hover:bg-white/25 text-white text-xs font-bold rounded-xl transition flex items-center gap-1.5">
-                            <i data-lucide="copy" class="w-4 h-4"></i>
-                            <span>Salin Pautan</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Tetapan Pautan Tetap (Admin PPD Sahaja) -->
-                <form onsubmit="savePermanentMeetLink(event)" class="admin-only mt-5 pt-5 border-t border-white/15 grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
-                    <div class="md:col-span-4">
-                        <label class="block text-[11px] font-semibold text-emerald-200 mb-1">Nama Bilik Maya Tetap</label>
-                        <input type="text" id="input-perm-meet-name" required class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-xl text-xs text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-emerald-400">
-                    </div>
-                    <div class="md:col-span-5">
-                        <label class="block text-[11px] font-semibold text-emerald-200 mb-1">Pautan Tetap Google Meet (cth: https://meet.google.com/abc-defg-hij)</label>
-                        <input type="url" id="input-perm-meet-url" required placeholder="https://meet.google.com/xxx-xxxx-xxx" class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-xl text-xs text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-emerald-400">
-                    </div>
-                    <div class="md:col-span-3">
-                        <button type="submit" class="w-full py-2 px-4 bg-amber-400 hover:bg-amber-300 text-blue-950 text-xs font-extrabold rounded-xl transition">
-                            Simpan Pautan Tetap Ini
-                        </button>
-                    </div>
-                </form>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <!-- Senarai Jadual Perjumpaan -->
-                <div class="lg:col-span-7 space-y-4">
-                    <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
-                        <h3 class="text-base font-bold text-slate-900">Jadual Perjumpaan &amp; Taklimat Dalam Talian</h3>
-                        <p class="text-xs text-slate-500">Semua sesi menggunakan Pautan Tetap Rasmi PPD Bentong di atas.</p>
-                    </div>
-                    <div id="meet-sessions-list" class="space-y-3">
-                        <!-- Dijana melalui JS -->
-                    </div>
-                </div>
-
-                <!-- Borang Siar Jadual Baharu (Admin Sahaja) -->
-                <div class="admin-only lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-                    <div class="p-4 bg-emerald-900 text-white flex items-center justify-between">
-                        <div>
-                            <span class="px-2 py-0.5 text-[10px] font-bold uppercase bg-amber-400 text-blue-950 rounded-md">Admin PPD Sahaja</span>
-                            <h3 class="text-sm font-bold mt-1">Siar Jadual Mesyuarat / Bimbingan</h3>
-                        </div>
-                        <i data-lucide="calendar-plus" class="w-5 h-5 text-emerald-300"></i>
-                    </div>
-                    <form onsubmit="saveNewMeetSession(event)" class="p-4 space-y-3 text-xs">
-                        <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Tajuk Perjumpaan / Mesyuarat *</label>
-                            <input type="text" id="new-meet-title" required placeholder="cth: Taklimat Penyelarasan Prasekolah Zon Bandar" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
-                        </div>
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Tarikh *</label>
-                                <input type="text" id="new-meet-date" required placeholder="cth: 18/12/2026" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
-                            </div>
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Masa *</label>
-                                <input type="text" id="new-meet-time" required placeholder="cth: 2:30 Petang" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Sasaran Zon</label>
-                                <select id="new-meet-zon" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
-                                    <option value="SEMUA ZON (DAERAH)">SEMUA ZON (DAERAH)</option>
-                                    <option value="ZON BANDAR">ZON BANDAR</option>
-                                    <option value="ZON BILUT">ZON BILUT</option>
-                                    <option value="ZON PELANGAI">ZON PELANGAI</option>
-                                    <option value="ZON KARAK">ZON KARAK</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Status Sesi</label>
-                                <select id="new-meet-status" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
-                                    <option value="AKTIF">AKTIF (SEDANG BERLANGSUNG)</option>
-                                    <option value="AKAN DATANG">AKAN DATANG</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Agenda / Catatan Ringkas</label>
-                            <textarea id="new-meet-agenda" rows="2" placeholder="Agenda perbincangan ringkas..." class="w-full px-3 py-2 border border-slate-300 rounded-xl"></textarea>
-                        </div>
-                        <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-xs transition">
-                            Siarkan Jadual ke Dashboard Guru
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- TAB 5: SIJIL & PENGHARGAAN                 -->
-        <!-- ========================================== -->
-        <section id="view-sijil" class="tab-view hidden space-y-6">
-            <div class="bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-400 text-blue-950 rounded-2xl p-6 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div class="flex items-start gap-4">
-                    <div class="p-3 bg-blue-950 text-amber-400 rounded-2xl shrink-0">
-                        <i data-lucide="award" class="w-8 h-8"></i>
-                    </div>
-                    <div>
-                        <span class="px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider bg-blue-950 text-white rounded-full">
-                            PORTAL E-SIJIL PPD BENTONG
-                        </span>
-                        <h2 class="text-xl font-extrabold mt-1">Semakan &amp; Penjanaan Sijil Rasmi Prasekolah</h2>
-                        <p class="text-xs sm:text-sm font-medium text-blue-950/90 mt-1">
-                            Guru boleh menyemak dan mencetak/menyimpan sijil rasmi A4 (PDF) bagi setiap mesyuarat, bengkel, kursus, dan sesi PLC daerah.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <!-- KOLUM KIRI: SEMAKAN SIJIL GURU -->
-                <div class="lg:col-span-7 space-y-4">
-                    <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div>
-                                <h3 class="text-base font-bold text-slate-900">Senarai Sijil Diterima</h3>
-                                <p class="text-xs text-slate-500">Pilih nama guru atau taip carian untuk memuat turun salinan sijil PDF.</p>
-                            </div>
-                            <select id="cert-teacher-select" onchange="renderCertificatesList()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 max-w-xs">
-                                <option value="ALL">Semua Guru Prasekolah</option>
-                            </select>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <input type="text" id="cert-search-input" oninput="renderCertificatesList()" placeholder="Cari nama guru, tajuk program, No. Siri..." class="px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
-                            <select id="cert-category-filter" onchange="renderCertificatesList()" class="px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700">
-                                <option value="ALL">Semua Kategori Program</option>
-                                <option value="Mesyuarat">Mesyuarat</option>
-                                <option value="Bengkel">Bengkel</option>
-                                <option value="Kursus">Kursus</option>
-                                <option value="PLC">PLC</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div id="certificates-list-container" class="space-y-3">
-                        <!-- Dijana oleh JS -->
-                    </div>
-                </div>
-
-                <!-- KOLUM KANAN (ADMIN PPD SAHAJA): PENJANA SIJIL PUKAL -->
-                <div class="admin-only lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-                    <div class="p-4 bg-blue-950 text-white flex items-center justify-between">
-                        <div>
-                            <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-amber-400 text-blue-950 rounded-md">Admin PPD Sahaja</span>
-                            <h3 class="text-sm font-bold mt-1">Penjana Sijil Pukal Guru</h3>
-                        </div>
-                        <i data-lucide="file-badge" class="w-5 h-5 text-amber-400"></i>
-                    </div>
-
-                    <form onsubmit="issueBulkCertificates(event)" class="p-4 space-y-3 text-xs">
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Jenis Sijil *</label>
-                                <select id="bulk-cert-type" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
-                                    <option value="SIJIL PENYERTAAN">SIJIL PENYERTAAN</option>
-                                    <option value="SIJIL PENGHARGAAN">SIJIL PENGHARGAAN</option>
-                                    <option value="SIJIL KEHADIRAN">SIJIL KEHADIRAN</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Kategori *</label>
-                                <select id="bulk-cert-category" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
-                                    <option value="Mesyuarat">Mesyuarat</option>
-                                    <option value="Bengkel">Bengkel</option>
-                                    <option value="Kursus">Kursus</option>
-                                    <option value="PLC">PLC</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Tajuk Program / Mesyuarat / Kursus *</label>
-                            <input type="text" id="bulk-cert-program" required placeholder="cth: Mesyuarat Penyelarasan Prasekolah Bil. 2/2026" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Tarikh *</label>
-                                <input type="text" id="bulk-cert-date" required placeholder="cth: 08 Disember 2026" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
-                            </div>
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Peranan Penerima *</label>
-                                <input type="text" id="bulk-cert-role" required value="PESERTA" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Tempat / Medium *</label>
-                            <input type="text" id="bulk-cert-venue" required placeholder="cth: Bilik Gerakan PPD Bentong / Google Meet" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
-                        </div>
-
-                        <div>
-                            <label class="block font-semibold text-slate-700 mb-1">No. Rujukan Surat</label>
-                            <input type="text" id="bulk-cert-ref" value="PPDB.600-3/2/1 (2026)" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
-                        </div>
-
-                        <div class="border-t border-slate-100 pt-3">
-                            <div class="flex items-center justify-between mb-2">
-                                <label class="font-bold text-slate-800">Pilih Penerima Sijil *</label>
-                                <div class="flex items-center gap-2">
-                                    <button type="button" onclick="toggleAllCertRecipients(true)" class="text-[11px] font-bold text-blue-600 hover:underline">Pilih Semua</button>
-                                    <span class="text-slate-300">|</span>
-                                    <button type="button" onclick="toggleAllCertRecipients(false)" class="text-[11px] font-semibold text-slate-500 hover:underline">Kosongkan</button>
-                                </div>
-                            </div>
-                            <div id="bulk-cert-recipients-list" class="max-h-44 overflow-y-auto border border-slate-200 rounded-xl p-2.5 space-y-1.5 bg-slate-50">
-                                <!-- Dijana oleh JS -->
-                            </div>
-                        </div>
-
-                        <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-sm flex items-center justify-center gap-2 transition">
-                            <i data-lucide="award" class="w-4 h-4"></i>
-                            <span>Jana &amp; Keluarkan Sijil Sekarang</span>
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- TAB 6: TETAPAN & KEMAS KINI DATA (ADMIN)   -->
-        <!-- ========================================== -->
-        <section id="view-tetapan" class="tab-view admin-only hidden space-y-6">
-            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
-                <h2 class="text-lg font-bold text-slate-900">Pengurusan Data &amp; Tetapan Pentadbir PPD</h2>
-                <p class="text-xs text-slate-500 mt-1">Muat naik fail CSV daripada Google Sheets untuk mengemas kini rekod PLC, Direktori Guru, atau Bengkel secara pukal.</p>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-6">
-                    <!-- Kad CSV PLC -->
-                    <div class="p-5 rounded-2xl border border-blue-200 bg-blue-50/40 space-y-3">
-                        <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
-                            <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
-                        </div>
-                        <h3 class="text-sm font-bold text-slate-900">1. Kemas Kini Data PLC (CSV)</h3>
-                        <p class="text-xs text-slate-600">Muat turun Google Sheets <em>BORANG PLC 2 (Responses)</em> sebagai CSV dan muat naik di sini.</p>
-                        <label class="inline-flex items-center justify-center w-full gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl cursor-pointer transition">
-                            <i data-lucide="upload" class="w-4 h-4"></i>
-                            <span>Pilih Fail CSV PLC</span>
-                            <input type="file" accept=".csv" onchange="handleCSVUpload(event, 'plc')" class="hidden">
-                        </label>
-                    </div>
-
-                    <!-- Kad CSV Guru -->
-                    <div class="p-5 rounded-2xl border border-emerald-200 bg-emerald-50/40 space-y-3">
-                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
-                            <i data-lucide="users" class="w-5 h-5"></i>
-                        </div>
-                        <h3 class="text-sm font-bold text-slate-900">2. Kemas Kini Direktori Guru</h3>
-                        <p class="text-xs text-slate-600">Lajur CSV: <code>Nama, Sekolah, Zon, Jawatan, IC, Emel, Telefon</code>.</p>
-                        <label class="inline-flex items-center justify-center w-full gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl cursor-pointer transition">
-                            <i data-lucide="upload" class="w-4 h-4"></i>
-                            <span>Pilih Fail CSV Guru</span>
-                            <input type="file" accept=".csv" onchange="handleCSVUpload(event, 'guru')" class="hidden">
-                        </label>
-                    </div>
-
-                    <!-- Kad Reset Data -->
-                    <div class="p-5 rounded-2xl border border-amber-200 bg-amber-50/40 space-y-3">
-                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
-                            <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
-                        </div>
-                        <h3 class="text-sm font-bold text-slate-900">3. Tetapan Semula Sistem</h3>
-                        <p class="text-xs text-slate-600">Pulihkan semua rekod PLC, Direktori Guru, Bengkel, dan Sijil kepada data asal PPD Bentong.</p>
-                        <button type="button" onclick="resetToDefaultData()" class="w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-blue-950 text-xs font-extrabold rounded-xl transition">
-                            Pulihkan Data Asal
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-slate-200 mt-8 text-center sm:flex sm:items-center sm:justify-between text-xs text-slate-500">
-        <p>&copy; 2026 Pejabat Pendidikan Daerah Bentong • Unit Pemulihan Khas & Prasekolah</p>
-        <p class="mt-1 sm:mt-0">Sistem Pemantauan Bersepadu Prasekolah Daerah Bentong</p>
-    </footer>
-
-    <!-- ========================================== -->
-    <!-- MODAL 5: PRATONTON & CETAK SIJIL RASMI A4  -->
-    <!-- ========================================== -->
-    <div id="modal-cert-preview" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
-        <div id="cert-modal-wrapper" class="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden my-2">
-            <!-- Bar Kawalan Pratonton (Disembunyikan semasa print) -->
-            <div id="cert-modal-toolbar" class="bg-slate-900 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5">
-                    <i data-lucide="award" class="w-5 h-5 text-amber-400"></i>
-                    <div>
-                        <h3 class="text-sm font-bold">Pratonton Sijil Rasmi (Saiz A4)</h3>
-                        <p class="text-[11px] text-slate-300">Klik "Cetak / Simpan PDF" dan pilih "Save as PDF" untuk muat turun salinan digital.</p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button onclick="printOfficialCertificate()" class="inline-flex items-center gap-1.5 px-4 py-2 bg-amber-400 hover:bg-amber-300 text-blue-950 text-xs font-extrabold rounded-xl shadow transition">
-                        <i data-lucide="printer" class="w-4 h-4"></i>
-                        <span>Cetak / Simpan Sebagai PDF</span>
-                    </button>
-                    <button onclick="closeModal('modal-cert-preview')" class="p-2 text-slate-300 hover:text-white hover:bg-white/10 rounded-xl transition">
-                        <i data-lucide="x" class="w-5 h-5"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Helaian Sijil Rasmi A4 -->
-            <div class="p-4 sm:p-8 bg-slate-200/70 flex justify-center">
-                <div class="certificate-sheet shadow-xl">
-                    <div class="cert-border-outer">
-                        <div class="cert-border-inner flex flex-col justify-between text-center">
-                            
-                            <!-- Bahagian Atas: Logo Rasmi PPD Bentong & Tajuk Agensi -->
-                            <div>
-                                <div class="flex justify-between items-start text-[10px] text-slate-500 font-semibold mb-2">
-                                    <span>No. Ruj: <span id="print-cert-ref">PPDB.600-3/2/1 (2026)</span></span>
-                                    <span>No. Siri: <span id="print-cert-serial" class="font-mono text-slate-700">PPDB-2026-0001</span></span>
-                                </div>
-
-                                <div class="w-24 h-24 mx-auto my-2 flex items-center justify-center">
-                                    <img id="print-cert-logo" 
-                                         src="https://lh3.googleusercontent.com/d/1ASo9AKGhT872yIM3OyRf9nyQb-4Yqdxh" 
-                                         onerror="handleLogoError(this)" 
-                                         alt="Logo PPD Bentong" 
-                                         class="w-full h-full object-contain">
-                                </div>
-
-                                <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-slate-800 mt-2">
-                                    KEMENTERIAN PENDIDIKAN MALAYSIA
-                                </p>
-                                <h2 class="text-sm sm:text-base font-extrabold tracking-wider uppercase text-blue-950 mt-0.5">
-                                    PEJABAT PENDIDIKAN DAERAH BENTONG
-                                </h2>
-                                <p class="text-xs font-semibold text-slate-600 mt-0.5">
-                                    Unit Pemulihan Khas &amp; Prasekolah • 28700 Bentong, Pahang Darul Makmur
-                                </p>
-
-                                <div class="w-32 h-1 bg-gradient-to-r from-blue-900 via-amber-500 to-blue-900 mx-auto my-5 rounded-full"></div>
-
-                                <!-- Tajuk Utama Sijil -->
-                                <h1 id="print-cert-type" class="font-cert-title text-3xl sm:text-4xl font-extrabold tracking-wider text-blue-950 uppercase">
-                                    SIJIL PENYERTAAN
-                                </h1>
-                                <p class="font-cert-serif italic text-sm sm:text-base text-slate-600 mt-3">
-                                    Dengan sukacitanya diperakui bahawa
-                                </p>
-                            </div>
-
-                            <!-- Bahagian Tengah: Nama Penerima & Butiran Program -->
-                            <div class="my-4 space-y-4">
-                                <div class="py-2 border-b-2 border-dotted border-slate-300 max-w-xl mx-auto">
-                                    <h3 id="print-cert-recipient" class="text-xl sm:text-2xl font-extrabold uppercase tracking-wide text-slate-900">
-                                        NAMA PENUH GURU PRASEKOLAH
-                                    </h3>
-                                    <p id="print-cert-ic-school" class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">
-                                        NO. KP: - • SEKOLAH KEBANGSAAN BENTONG
-                                    </p>
-                                </div>
-
-                                <p class="text-sm sm:text-base text-slate-700">
-                                    telah menyertai / berkhidmat sebagai <strong id="print-cert-role" class="text-blue-950 uppercase">PESERTA</strong> dalam
-                                </p>
-
-                                <div class="bg-blue-50/60 border border-blue-100 rounded-xl px-5 py-4 max-w-2xl mx-auto">
-                                    <span id="print-cert-category-badge" class="inline-block px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-amber-100 text-amber-900 rounded-full mb-1.5">
-                                        BENGKEL / KURSUS
-                                    </span>
-                                    <h4 id="print-cert-program" class="text-base sm:text-lg font-extrabold uppercase text-blue-950 leading-snug">
-                                        BENGKEL PEMANTAPAN KURIKULUM PRASEKOLAH 2026 (KSPK 2026) DAERAH BENTONG
-                                    </h4>
-                                </div>
-
-                                <div class="text-xs sm:text-sm text-slate-700 space-y-1 pt-1">
-                                    <p>pada <strong id="print-cert-date" class="text-slate-900">18 Jun 2026</strong></p>
-                                    <p>bertempat di <strong id="print-cert-venue" class="text-slate-900">Dewan Seri Bentong, PPD Bentong</strong></p>
-                                </div>
-                            </div>
-
-                            <!-- Bahagian Bawah: Tandatangan & Pengesahan Rasmi -->
-                            <div class="pt-6">
-                                <div class="grid grid-cols-2 gap-8 items-end max-w-2xl mx-auto text-left">
-                                    <!-- Cop / Pengesahan Digital -->
-                                    <div class="text-[10px] text-slate-500 space-y-1 border-l-2 border-amber-500 pl-3">
-                                        <p class="font-bold text-slate-700 uppercase">Pengesahan Digital PPD Bentong</p>
-                                        <p>Sijil ini dijana melalui Sistem Dashboard Prasekolah Daerah Bentong.</p>
-                                        <p>Tarikh Jana: <span id="print-cert-issued-date">08/12/2026</span></p>
-                                    </div>
-
-                                    <!-- Ruang Tandatangan Pegawai -->
-                                    <div class="text-center">
-                                        <div class="h-14 flex items-end justify-center">
-                                            <span class="font-cert-serif italic text-slate-400 text-xs select-none">t.t</span>
-                                        </div>
-                                        <div class="border-t border-slate-800 pt-1.5">
-                                            <p id="print-cert-signer-name" class="text-xs font-extrabold uppercase text-slate-900">
-                                                PEGAWAI PENDIDIKAN DAERAH BENTONG
-                                            </p>
-                                            <p id="print-cert-signer-title" class="text-[11px] font-medium text-slate-600">
-                                                Pegawai Pendidikan Daerah Bentong
-                                            </p>
-                                            <p class="text-[10px] text-slate-500">Pejabat Pendidikan Daerah Bentong</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- MODAL 1: BUTIRAN PENUH PLC & OPR PDF       -->
-    <!-- ========================================== -->
-    <div id="modal-plc-detail" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
-            <div class="p-6 border-b border-slate-100 flex items-start justify-between gap-4 sticky top-0 bg-white z-10">
-                <div>
-                    <span id="modal-plc-zon" class="px-2.5 py-0.5 text-xs font-bold bg-blue-100 text-blue-800 rounded-full">ZON BANDAR</span>
-                    <h3 id="modal-plc-tajuk" class="text-lg sm:text-xl font-bold text-slate-900 mt-2">Tajuk PLC</h3>
-                </div>
-                <button onclick="closeModal('modal-plc-detail')" class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <div class="p-6 space-y-5 text-sm">
-                <!-- Info Grid -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200/60">
-                    <div>
-                        <span class="text-xs text-slate-400 block">Tarikh Pelaksanaan</span>
-                        <strong id="modal-plc-tarikh" class="text-slate-800">-</strong>
-                    </div>
-                    <div>
-                        <span class="text-xs text-slate-400 block">Tempat / Medium</span>
-                        <strong id="modal-plc-tempat" class="text-slate-800">-</strong>
-                    </div>
-                    <div>
-                        <span class="text-xs text-slate-400 block">Ketua / Penyelaras PLC</span>
-                        <strong id="modal-plc-ketua" class="text-slate-800">-</strong>
-                    </div>
-                    <div>
-                        <span class="text-xs text-slate-400 block">Bilangan Kehadiran</span>
-                        <strong id="modal-plc-kehadiran" class="text-emerald-700">-</strong>
-                    </div>
-                </div>
-
-                <!-- Rumusan -->
-                <div>
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Rumusan & Fokus Perkongsian</h4>
-                    <p id="modal-plc-rumusan" class="text-slate-700 leading-relaxed bg-blue-50/50 p-4 rounded-xl border border-blue-100">
-                        -
-                    </p>
-                </div>
-
-                <!-- Kekuatan & Penambahbaikan -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="bg-emerald-50/50 p-3.5 rounded-xl border border-emerald-100">
-                        <h5 class="text-xs font-bold text-emerald-800 flex items-center gap-1.5 mb-1">
-                            <i data-lucide="thumbs-up" class="w-3.5 h-3.5"></i>
-                            <span>Impak & Kekuatan</span>
-                        </h5>
-                        <p id="modal-plc-kekuatan" class="text-xs text-slate-700 leading-relaxed">
-                            Guru-guru prasekolah zon berkongsi bahan maujud dan amalan terbaik secara kolaboratif serta dapat diaplikasikan terus di bilik darjah.
-                        </p>
-                    </div>
-                    <div class="bg-amber-50/50 p-3.5 rounded-xl border border-amber-100">
-                        <h5 class="text-xs font-bold text-amber-800 flex items-center gap-1.5 mb-1">
-                            <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
-                            <span>Cadangan Penambahbaikan</span>
-                        </h5>
-                        <p id="modal-plc-cadangan" class="text-xs text-slate-700 leading-relaxed">
-                            Memperbanyakkan sesi perkongsian amali secara berkala dan mendokumentasikan bahan bantu mengajar dalam folder digital zon.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="p-5 border-t border-slate-100 bg-slate-50 flex flex-col sm:flex-row items-center justify-between gap-3 rounded-b-2xl">
-                <button onclick="closeModal('modal-plc-detail')" class="w-full sm:w-auto px-4 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-200 rounded-xl transition">
-                    Tutup Paparan
-                </button>
-                <a id="modal-plc-pdf-btn" href="#" target="_blank" rel="noopener noreferrer" 
-                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-xl shadow-sm transition">
-                    <i data-lucide="file-text" class="w-4 h-4"></i>
-                    <span>Buka Laporan OPR (PDF Google Drive)</span>
-                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- MODAL 2: TAMBAH REKOD PLC BARU             -->
-    <!-- ========================================== -->
-    <div id="modal-add-plc" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
-            <div class="p-5 border-b border-slate-100 flex items-center justify-between">
-                <h3 class="font-bold text-slate-900">Tambah Rekod PLC Baharu</h3>
-                <button onclick="closeModal('modal-add-plc')" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
-            </div>
-            <form onsubmit="saveNewPLC(event)" class="p-5 space-y-4 text-sm">
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Zon Prasekolah *</label>
-                        <select id="new-plc-zon" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
-                            <option value="ZON BANDAR">ZON BANDAR</option>
-                            <option value="ZON BILUT">ZON BILUT</option>
-                            <option value="ZON PELANGAI">ZON PELANGAI</option>
-                            <option value="ZON KARAK">ZON KARAK</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Tarikh (DD/MM/YYYY) *</label>
-                        <input type="text" id="new-plc-tarikh" placeholder="cth: 15/10/2026" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tajuk / Fokus PLC *</label>
-                    <input type="text" id="new-plc-tajuk" placeholder="cth: INTERVENSI AWAL LITERASI PRASEKOLAH" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Tempat / Medium *</label>
-                        <input type="text" id="new-plc-tempat" placeholder="cth: GOOGLE MEET / SK SULAIMAN" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Kehadiran (cth: 12/13) *</label>
-                        <input type="text" id="new-plc-kehadiran" placeholder="cth: 12/13" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Ketua PLC *</label>
-                    <input type="text" id="new-plc-ketua" placeholder="cth: Cynthia Yong Li Hui" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Rumusan Pelaksanaan *</label>
-                    <textarea id="new-plc-rumusan" rows="3" required placeholder="Ringkasan aktiviti perkongsian..." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs"></textarea>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Pautan PDF OPR Google Drive (Pilihan)</label>
-                    <input type="url" id="new-plc-pdf" placeholder="https://drive.google.com/..." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
-                </div>
-                <div class="pt-2 flex justify-end gap-2">
-                    <button type="button" onclick="closeModal('modal-add-plc')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Batal</button>
-                    <button type="submit" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl">Simpan Rekod PLC</button>
                 </div>
             </form>
+
+            <!-- Maklumat Hubungi Admin PPD (Marziyana binti Awang) di Halaman Log Masuk -->
+            <div class="bg-slate-50 border-t border-slate-200/80 px-6 py-4 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Bantuan &amp; Hubungi Admin PPD</p>
+                    <p class="text-xs font-extrabold text-slate-800 truncate">Pn. Marziyana binti Awang</p>
+                    <p class="text-[11px] text-slate-500 truncate">Unit Pemulihan Khas (PIC Prasekolah Pembelajaran)</p>
+                </div>
+                <a href="https://wa.me/60196465550?text=Salam%20sejahtera%20Pn.%20Marziyana,%20saya%20ingin%20bertanya%20berkenaan%20Dashboard%20Prasekolah%20Daerah%20Bentong."
+                   target="_blank" rel="noopener noreferrer"
+                   class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-xs transition">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
         </div>
     </div>
 
@@ -1211,9 +300,19 @@
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Penuh Guru *</label>
                     <input type="text" id="new-guru-nama" required placeholder="cth: Ahmad bin Abdullah" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
                 </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Sekolah *</label>
+                        <input type="text" id="new-guru-sekolah" required placeholder="cth: SK Sulaiman" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Kelas Prasekolah *</label>
+                        <input type="text" id="new-guru-kelas" required placeholder="cth: Prasekolah Ibnu Sina" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                    </div>
+                </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Sekolah *</label>
-                    <input type="text" id="new-guru-sekolah" required placeholder="cth: SK Sulaiman" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Emel DELIMa / Rasmi</label>
+                    <input type="email" id="new-guru-emel" placeholder="g-xxxxxxx@moe-dl.edu.my" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
@@ -1226,13 +325,9 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Peranan / Jawatan</label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Jawatan / Peranan</label>
                         <input type="text" id="new-guru-jawatan" value="Guru Prasekolah" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
                     </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Emel DELIMa / Rasmi</label>
-                    <input type="email" id="new-guru-emel" placeholder="g-xxxxxxx@moe-dl.edu.my" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
@@ -1285,7 +380,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Penceramah / Fasilitator</label>
-                    <input type="text" id="new-bengkel-penceramah" placeholder="cth: Unit Pemulihan Khas & Prasekolah" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                    <input type="text" id="new-bengkel-penceramah" placeholder="cth: Unit Pemulihan Khas (PIC Prasekolah Pembelajaran)" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Pautan Bahan / Slaid Google Drive</label>
@@ -1296,6 +391,727 @@
                     <button type="submit" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl">Simpan Bengkel</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- ANTARA MUKA UTAMA DASHBOARD PPD BENTONG    -->
+    <!-- ========================================== -->
+    <div id="main-dashboard-shell" class="min-h-screen flex flex-col">
+        <!-- Pengepala Rasmi PPD Bentong -->
+        <header class="bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-950 text-white shadow-lg border-b border-blue-800/60 sticky top-0 z-30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 bg-white rounded-2xl p-1.5 shadow-md flex items-center justify-center shrink-0">
+                        <img id="header-agency-logo"
+                             src="https://lh3.googleusercontent.com/d/1ASo9AKGhT872yIM3OyRf9nyQb-4Yqdxh"
+                             onerror="handleLogoError(this)"
+                             alt="Logo Rasmi PPD Bentong"
+                             class="w-full h-full object-contain">
+                        <i id="header-logo-fallback-icon" data-lucide="landmark" class="hidden w-7 h-7 text-blue-900"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider bg-amber-400 text-blue-950 rounded-md">
+                                PEJABAT PENDIDIKAN DAERAH BENTONG
+                            </span>
+                            <span id="session-role-badge" class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-md bg-emerald-400 text-slate-950 shrink-0">
+                                GURU DELIMa
+                            </span>
+                        </div>
+                        <h1 class="text-base sm:text-xl font-extrabold tracking-tight truncate mt-0.5">
+                            Dashboard Prasekolah Daerah Bentong
+                        </h1>
+                        <p class="text-[11px] sm:text-xs text-blue-200 truncate">
+                            Unit Pemulihan Khas (PIC Prasekolah Pembelajaran) • Pengguna: <span id="session-user-email" class="font-semibold text-white">-</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Bar Carian, Penapis Zon & Butang Keluar -->
+                <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+                    <select id="global-zon-filter" onchange="applyGlobalFilters()" class="px-3 py-2 bg-white/10 hover:bg-white/15 border border-white/20 rounded-xl text-xs font-semibold text-white focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        <option value="ALL" class="text-slate-900">Semua Zon Daerah</option>
+                        <option value="ZON BANDAR" class="text-slate-900">Zon Bandar</option>
+                        <option value="ZON BILUT" class="text-slate-900">Zon Bilut</option>
+                        <option value="ZON PELANGAI" class="text-slate-900">Zon Pelangai</option>
+                        <option value="ZON KARAK" class="text-slate-900">Zon Karak</option>
+                    </select>
+                    <div class="relative flex-1 sm:w-56">
+                        <input type="text" id="global-search" oninput="applyGlobalFilters()" placeholder="Cari guru, tajuk PLC, sekolah..."
+                               class="w-full pl-3.5 pr-3 py-2 bg-white/10 border border-white/20 rounded-xl text-xs text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:bg-white/20">
+                    </div>
+                    <a href="https://wa.me/60196465550?text=Salam%20sejahtera%20Pn.%20Marziyana,%20saya%20ingin%20bertanya%20berkenaan%20Dashboard%20Prasekolah%20Daerah%20Bentong."
+                       target="_blank" rel="noopener noreferrer"
+                       title="Hubungi Admin: Pn. Marziyana binti Awang (019-6465550)"
+                       class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl shadow-xs flex items-center gap-1.5 transition shrink-0">
+                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Hubungi Admin</span>
+                    </a>
+                    <button type="button" onclick="logoutSession()" class="px-3.5 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-xl shadow-xs flex items-center gap-1.5 transition shrink-0">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                        <span>Keluar</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bar Navigasi Tab -->
+            <div class="bg-white text-slate-700 border-b border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto no-scrollbar">
+                    <button type="button" id="tab-ringkasan" onclick="switchTab('ringkasan')" class="tab-btn tab-active px-4 py-3 text-xs whitespace-nowrap flex items-center gap-1.5 transition">
+                        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                        <span>Ringkasan &amp; Analitik</span>
+                    </button>
+                    <button type="button" id="tab-plc" onclick="switchTab('plc')" class="tab-btn px-4 py-3 text-xs font-medium whitespace-nowrap flex items-center gap-1.5 hover:bg-slate-50 transition">
+                        <i data-lucide="users" class="w-4 h-4"></i>
+                        <span>Rekod PLC Daerah</span>
+                        <span id="badge-plc-count" class="px-1.5 py-0.5 text-[10px] font-bold bg-blue-100 text-blue-800 rounded-full">0</span>
+                    </button>
+                    <button type="button" id="tab-guru" onclick="switchTab('guru')" class="tab-btn px-4 py-3 text-xs font-medium whitespace-nowrap flex items-center gap-1.5 hover:bg-slate-50 transition">
+                        <i data-lucide="book-user" class="w-4 h-4"></i>
+                        <span>Direktori Guru</span>
+                        <span id="badge-guru-count" class="px-1.5 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-700 rounded-full">0</span>
+                    </button>
+                    <button type="button" id="tab-bengkel" onclick="switchTab('bengkel')" class="tab-btn px-4 py-3 text-xs font-medium whitespace-nowrap flex items-center gap-1.5 hover:bg-slate-50 transition">
+                        <i data-lucide="presentation" class="w-4 h-4"></i>
+                        <span>Bengkel &amp; LDP</span>
+                        <span id="badge-bengkel-count" class="px-1.5 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-700 rounded-full">0</span>
+                    </button>
+                    <button type="button" id="tab-meet" onclick="switchTab('meet')" class="tab-btn px-4 py-3 text-xs font-medium whitespace-nowrap flex items-center gap-1.5 hover:bg-slate-50 transition">
+                        <i data-lucide="video" class="w-4 h-4 text-emerald-600"></i>
+                        <span>Google Meet</span>
+                        <span id="badge-meet-count" class="px-1.5 py-0.5 text-[10px] font-bold bg-emerald-100 text-emerald-800 rounded-full">0</span>
+                    </button>
+                    <button type="button" id="tab-sijil" onclick="switchTab('sijil')" class="tab-btn px-4 py-3 text-xs font-medium whitespace-nowrap flex items-center gap-1.5 hover:bg-slate-50 transition">
+                        <i data-lucide="award" class="w-4 h-4 text-amber-600"></i>
+                        <span>Sijil &amp; Penghargaan</span>
+                        <span id="badge-sijil-count" class="px-1.5 py-0.5 text-[10px] font-bold bg-amber-100 text-amber-900 rounded-full">0</span>
+                    </button>
+                    <button type="button" id="tab-tetapan" onclick="switchTab('tetapan')" class="admin-only tab-btn px-4 py-3 text-xs font-medium whitespace-nowrap flex items-center gap-1.5 hover:bg-slate-50 transition">
+                        <i data-lucide="settings" class="w-4 h-4 text-slate-600"></i>
+                        <span>Tetapan Admin</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Kandungan Utama -->
+        <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+            <!-- Banner Penapis Aktif -->
+            <div id="filter-banner" class="hidden bg-blue-50 border border-blue-200 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-2 text-xs text-blue-900">
+                <div>Penapis aktif: <strong id="active-filter-label"></strong></div>
+                <button type="button" onclick="resetFilters()" class="font-bold text-blue-700 hover:underline">Set Semula Penapis</button>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- TAB 1: RINGKASAN & ANALITIK                -->
+            <!-- ========================================== -->
+            <section id="view-ringkasan" class="tab-view space-y-6">
+                <!-- Banner Sesi Google Meet Aktif -->
+                <div id="ringkasan-meet-banner" class="bg-gradient-to-r from-emerald-900 to-teal-800 text-white rounded-2xl p-4 sm:p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase bg-emerald-400 text-emerald-950 rounded-full">Bilik Maya Rasmi PPD Bentong</span>
+                        <h2 id="banner-meet-title" class="text-sm sm:text-base font-bold mt-1">Perjumpaan &amp; Bimbingan Khas Unit Pemulihan Khas Bersama Guru Prasekolah Bentong</h2>
+                        <p id="banner-meet-date" class="text-xs text-emerald-100">Sertai menggunakan akaun DELIMa rasmi anda</p>
+                    </div>
+                    <a id="banner-meet-join-btn" href="https://meet.google.com" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-white text-emerald-950 hover:bg-emerald-50 text-xs font-extrabold rounded-xl shadow-sm transition">
+                        <i data-lucide="video" class="w-4 h-4 text-emerald-600"></i>
+                        <span>Sertai Google Meet</span>
+                    </a>
+                </div>
+
+                <!-- Kad KPI Utama -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+                        <p class="text-xs font-semibold text-slate-500">Jumlah Sesi PLC</p>
+                        <p id="kpi-total-plc" class="text-2xl sm:text-3xl font-extrabold text-blue-900 mt-1">0</p>
+                        <p class="text-[11px] text-emerald-600 font-medium mt-1">Rekod OPR disahkan</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+                        <p class="text-xs font-semibold text-slate-500">Zon Aktif Terlibat</p>
+                        <p id="kpi-total-zon" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0</p>
+                        <p class="text-[11px] text-slate-500 mt-1">Bandar, Bilut, Pelangai &amp; Karak</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+                        <p class="text-xs font-semibold text-slate-500">Purata Kehadiran PLC</p>
+                        <p id="kpi-avg-attendance" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">0 <span class="text-base font-medium text-slate-500">guru/sesi</span></p>
+                        <p class="text-[11px] text-slate-500 mt-1">Penglibatan guru prasekolah</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+                        <p class="text-xs font-semibold text-slate-500">Bengkel &amp; Kursus LDP</p>
+                        <p id="kpi-total-bengkel" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</p>
+                        <p class="text-[11px] text-slate-500 mt-1">Program peringkat daerah</p>
+                    </div>
+                </div>
+
+                <!-- Graf Analitik -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+                        <h3 class="text-sm font-bold text-slate-900 mb-3">Pecahan Pelaksanaan PLC Mengikut Zon</h3>
+                        <div class="h-64 w-full">
+                            <canvas id="chartZonPLC"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+                        <h3 class="text-sm font-bold text-slate-900 mb-3">Mod Pelaksanaan PLC</h3>
+                        <div class="h-64 w-full">
+                            <canvas id="chartModPLC"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Senarai PLC Terkini & Ketua Zon -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+                        <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
+                            <h3 class="text-sm font-bold text-slate-900">Pelaksanaan PLC Terkini</h3>
+                            <button type="button" onclick="switchTab('plc')" class="text-xs font-bold text-blue-700 hover:underline">Lihat Semua &rarr;</button>
+                        </div>
+                        <div id="recent-plc-list" class="divide-y divide-slate-100"></div>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 sm:p-5 space-y-3">
+                        <h3 class="text-sm font-bold text-slate-900">Ketua &amp; Penyelaras Zon</h3>
+                        <div id="zon-leaders-list" class="space-y-2.5"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- TAB 2: REKOD PLC DAERAH                    -->
+            <!-- ========================================== -->
+            <section id="view-plc" class="tab-view hidden space-y-4">
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900">Rekod Pelaksanaan PLC Prasekolah Daerah Bentong</h2>
+                        <p class="text-xs text-slate-500">Klik butiran atau pautan OPR PDF untuk semakan laporan penuh setiap zon</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="plc-mod-filter" onchange="renderPLCTable()" class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-700">
+                            <option value="ALL">Semua Mod Pelaksanaan</option>
+                            <option value="BERSEMUKA">Bersemuka</option>
+                            <option value="DALAM TALIAN">Dalam Talian (Meet/Online)</option>
+                        </select>
+                        <button type="button" onclick="openAddPLCModal()" class="admin-only px-4 py-2 bg-blue-900 hover:bg-blue-950 text-white text-xs font-bold rounded-xl shadow-xs">
+                            + Tambah Rekod PLC
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-600">
+                                    <th class="py-3 px-4">Tarikh</th>
+                                    <th class="py-3 px-4">Zon</th>
+                                    <th class="py-3 px-4">Tajuk &amp; Rumusan PLC</th>
+                                    <th class="py-3 px-4">Tempat / Medium</th>
+                                    <th class="py-3 px-4">Ketua PLC</th>
+                                    <th class="py-3 px-4 text-center">Kehadiran</th>
+                                    <th class="py-3 px-4 text-right">Tindakan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="plc-table-body" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                    <div id="plc-empty-state" class="hidden p-8 text-center text-xs text-slate-500">Tiada rekod PLC ditemui bagi kriteria carian semasa.</div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- TAB 3: DIREKTORI GURU PRASEKOLAH           -->
+            <!-- ========================================== -->
+            <section id="view-guru" class="tab-view hidden space-y-5">
+                <!-- Panel Kemas Kini Data Kendiri Guru (Garis Masa 1hb - 15hb Setiap Bulan) -->
+                <div id="guru-self-update-card" class="guru-only bg-white rounded-2xl border border-blue-200 shadow-sm overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-950 to-indigo-900 px-5 py-4 text-white flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                                <i data-lucide="calendar-clock" class="w-5 h-5 text-amber-300"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm sm:text-base font-extrabold">Kemas Kini Profil Guru Prasekolah (Bulanan)</h3>
+                                <p class="text-xs text-blue-200">Tempoh rasmi kemas kini dibuka pada <strong>1hb hingga 15hb setiap bulan</strong></p>
+                            </div>
+                        </div>
+                        <span id="guru-timeline-status-badge" class="px-3 py-1 text-xs font-extrabold rounded-full bg-emerald-400 text-slate-950">
+                            STATUS GARIS MASA
+                        </span>
+                    </div>
+
+                    <div class="p-5 space-y-4">
+                        <!-- Bar Visual Garis Masa 1hb - 15hb -->
+                        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 space-y-2">
+                            <div class="flex items-center justify-between text-[11px] font-bold">
+                                <span class="text-blue-900">1hb (Mula Kemas Kini)</span>
+                                <span id="guru-timeline-today-label" class="text-slate-700 bg-white px-2.5 py-0.5 rounded-md border border-slate-200">Hari ini: -</span>
+                                <span class="text-amber-700">15hb (Tutup Kemas Kini)</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden flex">
+                                <div class="w-1/2 bg-gradient-to-r from-emerald-500 to-blue-600 h-full relative" title="Tempoh Aktif: 1hb - 15hb"></div>
+                                <div class="w-1/2 bg-slate-300 h-full" title="Tempoh Dikunci: 16hb - Akhir Bulan"></div>
+                            </div>
+                            <p id="guru-timeline-note" class="text-xs text-slate-600"></p>
+                        </div>
+
+                        <!-- Borang Kemas Kini Nama Penuh, Nama Sekolah & Nama Kelas -->
+                        <form id="form-guru-self-update" onsubmit="saveGuruSelfUpdate(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-end">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nama Penuh Guru *</label>
+                                <input type="text" id="self-guru-nama" required placeholder="Nama penuh seperti dalam rekod"
+                                    class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white disabled:opacity-60 disabled:cursor-not-allowed">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nama Sekolah *</label>
+                                <input type="text" id="self-guru-sekolah" required placeholder="cth: SK Sulaiman"
+                                    class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white disabled:opacity-60 disabled:cursor-not-allowed">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nama Kelas Prasekolah *</label>
+                                <input type="text" id="self-guru-kelas" required placeholder="cth: Prasekolah Ibnu Sina"
+                                    class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white disabled:opacity-60 disabled:cursor-not-allowed">
+                            </div>
+                            <div>
+                                <button type="submit" id="btn-save-self-guru" class="w-full py-2.5 px-4 bg-blue-900 hover:bg-blue-950 disabled:bg-slate-400 disabled:cursor-not-allowed text-white text-xs font-extrabold rounded-xl shadow-xs transition flex items-center justify-center gap-1.5">
+                                    <i data-lucide="save" class="w-4 h-4"></i>
+                                    <span>Simpan Kemas Kini</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900">Direktori Guru Prasekolah Daerah Bentong</h2>
+                        <p class="text-xs text-slate-500">Senarai maklumat guru prasekolah, sekolah, nama kelas, zon dan akses terus ke sijil penyertaan</p>
+                    </div>
+                    <button type="button" onclick="openAddGuruModal()" class="admin-only px-4 py-2 bg-blue-900 hover:bg-blue-950 text-white text-xs font-bold rounded-xl shadow-xs">
+                        + Tambah Guru Prasekolah
+                    </button>
+                </div>
+                <div id="guru-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- TAB 4: REKOD BENGKEL & LDP                 -->
+            <!-- ========================================== -->
+            <section id="view-bengkel" class="tab-view hidden space-y-4">
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900">Rekod Bengkel, Kursus &amp; LDP Daerah Bentong</h2>
+                        <p class="text-xs text-slate-500">Senarai bengkel pemantapan kurikulum, bahan slaid dan penjanaan sijil peserta</p>
+                    </div>
+                    <button type="button" onclick="openAddBengkelModal()" class="admin-only px-4 py-2 bg-blue-900 hover:bg-blue-950 text-white text-xs font-bold rounded-xl shadow-xs">
+                        + Tambah Bengkel / LDP
+                    </button>
+                </div>
+                <div id="bengkel-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- TAB 5: GOOGLE MEET & BILIK MAYA            -->
+            <!-- ========================================== -->
+            <section id="view-meet" class="tab-view hidden space-y-6">
+                <!-- Kad Pautan Tetap Bilik Utama PPD Bentong -->
+                <div class="bg-gradient-to-r from-blue-950 to-indigo-900 text-white rounded-2xl p-5 sm:p-6 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase bg-amber-400 text-blue-950 rounded-full">Pautan Tetap Rasmi PPD Bentong</span>
+                        <h2 id="perm-meet-display-name" class="text-base sm:text-lg font-extrabold">Bilik Mesyuarat Maya Prasekolah &amp; Pemulihan Khas PPD Bentong</h2>
+                        <p id="perm-meet-display-url" class="text-xs font-mono text-blue-200 break-all">https://meet.google.com</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <a id="perm-meet-join-btn" href="https://meet.google.com" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold rounded-xl shadow-sm transition">
+                            Sertai Bilik Google Meet
+                        </a>
+                        <button type="button" onclick="copyPermanentMeetInvite()" class="px-4 py-2.5 bg-white/15 hover:bg-white/25 text-white text-xs font-bold rounded-xl border border-white/20 transition">
+                            Salin Pautan
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Tetapan & Jadual Meet (Admin Sahaja) -->
+                    <div class="admin-only space-y-5">
+                        <form onsubmit="savePermanentMeetLink(event)" class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-3">
+                            <h3 class="text-sm font-bold text-slate-900">Tetapkan Pautan Tetap Google Meet</h3>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Bilik Maya</label>
+                                <input type="text" id="input-perm-meet-name" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">URL Pautan Tetap Google Meet *</label>
+                                <input type="url" id="input-perm-meet-url" required placeholder="https://meet.google.com/xxx-xxxx-xxx" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                            </div>
+                            <button type="submit" class="w-full py-2.5 bg-blue-900 hover:bg-blue-950 text-white text-xs font-bold rounded-xl transition">
+                                Simpan Pautan Tetap Ini
+                            </button>
+                        </form>
+
+                        <form onsubmit="saveNewMeetSession(event)" class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-3">
+                            <h3 class="text-sm font-bold text-slate-900">Siarkan Jadual Perjumpaan Baharu</h3>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Tajuk Perjumpaan / Taklimat *</label>
+                                <input type="text" id="new-meet-title" required placeholder="cth: Taklimat Penyelarasan PLC Daerah" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tarikh *</label>
+                                    <input type="text" id="new-meet-date" required placeholder="cth: 15/12/2026" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Masa *</label>
+                                    <input type="text" id="new-meet-time" required placeholder="cth: 2:30 Petang" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Sasaran Zon</label>
+                                    <select id="new-meet-zon" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                                        <option value="SEMUA ZON (DAERAH)">Semua Zon (Daerah)</option>
+                                        <option value="ZON BANDAR">Zon Bandar</option>
+                                        <option value="ZON BILUT">Zon Bilut</option>
+                                        <option value="ZON PELANGAI">Zon Pelangai</option>
+                                        <option value="ZON KARAK">Zon Karak</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Status</label>
+                                    <select id="new-meet-status" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                                        <option value="AKTIF">AKTIF SEKARANG</option>
+                                        <option value="AKAN DATANG">AKAN DATANG</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Agenda Ringkas</label>
+                                <textarea id="new-meet-agenda" rows="2" placeholder="Agenda perbincangan..." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition">
+                                Siarkan Jadual Meet
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Senarai Sesi Google Meet -->
+                    <div class="lg:col-span-2 space-y-4">
+                        <h3 class="text-sm font-bold text-slate-900">Senarai Sesi &amp; Jadual Perjumpaan Google Meet</h3>
+                        <div id="meet-sessions-list" class="space-y-3"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- TAB 6: SIJIL & PENGHARGAAN                 -->
+            <!-- ========================================== -->
+            <section id="view-sijil" class="tab-view hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Bahagian Semakan Sijil Guru -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-3">
+                            <h2 class="text-base font-bold text-slate-900">Semakan &amp; Muat Turun Sijil Rasmi (PDF)</h2>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <select id="cert-teacher-select" onchange="renderCertificatesList()" class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-700">
+                                    <option value="ALL">Semua Guru Prasekolah</option>
+                                </select>
+                                <select id="cert-category-filter" onchange="renderCertificatesList()" class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-700">
+                                    <option value="ALL">Semua Kategori</option>
+                                    <option value="Mesyuarat">Mesyuarat</option>
+                                    <option value="Bengkel">Bengkel</option>
+                                    <option value="Kursus">Kursus</option>
+                                    <option value="PLC">PLC</option>
+                                </select>
+                                <input type="text" id="cert-search-input" oninput="renderCertificatesList()" placeholder="Cari tajuk program / no. siri..." class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs">
+                            </div>
+                        </div>
+                        <div id="certificates-list-container" class="space-y-3"></div>
+                    </div>
+
+                    <!-- Bahagian Penjana Sijil Pukal (Admin Sahaja) -->
+                    <div class="admin-only lg:col-span-5">
+                        <form onsubmit="issueBulkCertificates(event)" class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-3.5">
+                            <div class="border-b border-slate-100 pb-3">
+                                <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase bg-amber-100 text-amber-900 rounded-md">Urus Setia PPD</span>
+                                <h3 class="text-sm font-bold text-slate-900 mt-1">Penjana Sijil Pukal Guru</h3>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Jenis Sijil</label>
+                                    <select id="bulk-cert-type" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                                        <option value="SIJIL PENYERTAAN">SIJIL PENYERTAAN</option>
+                                        <option value="SIJIL PENGHARGAAN">SIJIL PENGHARGAAN</option>
+                                        <option value="SIJIL KEHADIRAN">SIJIL KEHADIRAN</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori Program</label>
+                                    <select id="bulk-cert-category" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                                        <option value="Mesyuarat">Mesyuarat</option>
+                                        <option value="Bengkel">Bengkel</option>
+                                        <option value="Kursus">Kursus</option>
+                                        <option value="PLC">PLC</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Tajuk Mesyuarat / Kursus / Bengkel *</label>
+                                <input type="text" id="bulk-cert-program" required placeholder="cth: Mesyuarat Penyelarasan Prasekolah Bil. 2/2026" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tarikh Program *</label>
+                                    <input type="text" id="bulk-cert-date" required placeholder="cth: 10 Disember 2026" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Peranan Penerima</label>
+                                    <input type="text" id="bulk-cert-role" value="PESERTA" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tempat *</label>
+                                    <input type="text" id="bulk-cert-venue" required placeholder="cth: Bilik Gerakan PPD Bentong" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">No. Rujukan Surat</label>
+                                    <input type="text" id="bulk-cert-ref" value="PPDB.600-3/2/1 (2026)" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex items-center justify-between mb-1">
+                                    <label class="text-xs font-semibold text-slate-700">Pilih Guru Penerima Sijil</label>
+                                    <div class="space-x-2 text-[11px]">
+                                        <button type="button" onclick="toggleAllCertRecipients(true)" class="text-blue-700 font-bold hover:underline">Pilih Semua</button>
+                                        <button type="button" onclick="toggleAllCertRecipients(false)" class="text-slate-500 hover:underline">Kosongkan</button>
+                                    </div>
+                                </div>
+                                <div id="bulk-cert-recipients-list" class="max-h-44 overflow-y-auto p-2 bg-slate-50 border border-slate-200 rounded-xl space-y-1.5"></div>
+                            </div>
+                            <button type="submit" class="w-full py-3 bg-amber-500 hover:bg-amber-400 text-blue-950 text-xs font-extrabold rounded-xl shadow-sm transition">
+                                Jana &amp; Keluarkan Sijil Sekarang
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- TAB 7: TETAPAN & KEMAS KINI DATA (ADMIN)   -->
+            <!-- ========================================== -->
+            <section id="view-tetapan" class="admin-only tab-view hidden space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Muat Naik CSV -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+                        <h3 class="text-sm font-bold text-slate-900">Import Data Daripada Google Sheets (CSV)</h3>
+                        <div class="space-y-3 text-xs">
+                            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                                <p class="font-bold text-slate-800 mb-1">1. Kemas Kini Rekod PLC (CSV)</p>
+                                <input type="file" accept=".csv" onchange="handleCSVUpload(event, 'plc')" class="block w-full text-xs text-slate-600">
+                            </div>
+                            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <p class="font-bold text-slate-800">2. Kemas Kini Direktori Guru Prasekolah (CSV)</p>
+                                    <button type="button" onclick="downloadGuruCSVTemplate()" class="text-[11px] font-bold text-blue-700 hover:underline">
+                                        Muat Turun Templat CSV
+                                    </button>
+                                </div>
+                                <p class="text-[11px] text-slate-500 mb-2">Susunan lajur: Nama Penuh, Sekolah, Nama Kelas, Zon, Jawatan, No. KP, Emel DELIMa, No. Telefon</p>
+                                <input type="file" accept=".csv" onchange="handleCSVUpload(event, 'guru')" class="block w-full text-xs text-slate-600">
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t border-slate-100 flex flex-wrap gap-2">
+                            <button type="button" onclick="resetToDefaultData()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl">
+                                Pulih Data Asal
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tukar Kata Laluan Admin -->
+                    <form onsubmit="changeAdminPassword(event)" class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-3.5">
+                        <h3 class="text-sm font-bold text-slate-900">Tukar Kata Laluan Admin PPD</h3>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Kata Laluan Baharu *</label>
+                            <input type="password" id="new-admin-password" required minlength="6" placeholder="Minimum 6 aksara" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Sahkan Kata Laluan Baharu *</label>
+                            <input type="password" id="confirm-admin-password" required minlength="6" placeholder="Taip semula kata laluan baharu" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                        </div>
+                        <button type="submit" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-blue-950 text-xs font-extrabold rounded-xl transition">
+                            Simpan Kata Laluan Baharu
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <!-- Pengaki Rasmi (Footer) Dengan Maklumat Perhubungan Admin PPD -->
+        <footer class="bg-white border-t border-slate-200 mt-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+                <div class="text-center sm:text-left">
+                    <p class="font-bold text-slate-800">Pejabat Pendidikan Daerah Bentong • Unit Pemulihan Khas (PIC Prasekolah Pembelajaran)</p>
+                    <p class="text-[11px] text-slate-500">Pegawai Penyelaras / Admin: <strong>Pn. Marziyana binti Awang</strong> (019-6465550)</p>
+                </div>
+                <a href="https://wa.me/60196465550?text=Salam%20sejahtera%20Pn.%20Marziyana,%20saya%20ingin%20bertanya%20berkenaan%20Dashboard%20Prasekolah%20Daerah%20Bentong."
+                   target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-xs transition">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>WhatsApp Pn. Marziyana (019-6465550)</span>
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL BUTIRAN PLC & TAMBAH PLC             -->
+    <!-- ========================================== -->
+    <div id="modal-plc-detail" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <span id="modal-plc-zon" class="px-2.5 py-0.5 text-[10px] font-extrabold bg-blue-100 text-blue-900 rounded-md">ZON</span>
+                <button onclick="closeModal('modal-plc-detail')" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="p-5 space-y-3 text-xs">
+                <h3 id="modal-plc-tajuk" class="text-base font-extrabold text-slate-900">Tajuk PLC</h3>
+                <div class="grid grid-cols-2 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200/70">
+                    <div><span class="text-slate-400">Tarikh:</span> <strong id="modal-plc-tarikh">-</strong></div>
+                    <div><span class="text-slate-400">Kehadiran:</span> <strong id="modal-plc-kehadiran">-</strong></div>
+                    <div class="col-span-2"><span class="text-slate-400">Tempat:</span> <strong id="modal-plc-tempat">-</strong></div>
+                    <div class="col-span-2"><span class="text-slate-400">Ketua PLC:</span> <strong id="modal-plc-ketua">-</strong></div>
+                </div>
+                <div>
+                    <p class="font-bold text-slate-700 mb-1">Rumusan Pelaksanaan:</p>
+                    <p id="modal-plc-rumusan" class="text-slate-600 leading-relaxed">-</p>
+                </div>
+                <div class="pt-3 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('modal-plc-detail')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl">Tutup</button>
+                    <a id="modal-plc-pdf-btn" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl">Buka OPR PDF</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-add-plc" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200">
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="font-bold text-slate-900">Tambah Rekod PLC Baharu</h3>
+                <button onclick="closeModal('modal-add-plc')" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="saveNewPLC(event)" class="p-5 space-y-3 text-xs">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Zon *</label>
+                        <select id="new-plc-zon" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                            <option value="ZON BANDAR">ZON BANDAR</option>
+                            <option value="ZON BILUT">ZON BILUT</option>
+                            <option value="ZON PELANGAI">ZON PELANGAI</option>
+                            <option value="ZON KARAK">ZON KARAK</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Tarikh *</label>
+                        <input type="text" id="new-plc-tarikh" required placeholder="cth: 12/12/2026" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Tajuk PLC *</label>
+                    <input type="text" id="new-plc-tajuk" required class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Tempat / Medium *</label>
+                        <input type="text" id="new-plc-tempat" required placeholder="GOOGLE MEET / SK..." class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Kehadiran *</label>
+                        <input type="text" id="new-plc-kehadiran" required placeholder="cth: 12/12" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Nama Ketua PLC *</label>
+                    <input type="text" id="new-plc-ketua" required class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Rumusan Aktiviti *</label>
+                    <textarea id="new-plc-rumusan" rows="2" required class="w-full px-3 py-2 border border-slate-300 rounded-xl"></textarea>
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Pautan PDF OPR (Pilihan)</label>
+                    <input type="url" id="new-plc-pdf" placeholder="https://drive.google.com/..." class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('modal-add-plc')" class="px-4 py-2 font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Batal</button>
+                    <button type="submit" class="px-5 py-2 bg-blue-900 text-white font-bold rounded-xl">Simpan Rekod</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL PRATONTON & CETAKAN SIJIL RASMI A4   -->
+    <!-- ========================================== -->
+    <div id="modal-cert-preview" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm overflow-y-auto p-4">
+        <div id="cert-modal-toolbar" class="max-w-3xl mx-auto mb-3 bg-white rounded-2xl p-3 flex items-center justify-between shadow-lg">
+            <span class="text-xs font-bold text-slate-700 px-2">Pratonton Sijil Rasmi A4 (PPD Bentong)</span>
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="printOfficialCertificate()" class="px-4 py-2 bg-blue-900 hover:bg-blue-950 text-white text-xs font-extrabold rounded-xl shadow-xs">
+                    Cetak / Simpan Sebagai PDF
+                </button>
+                <button type="button" onclick="closeModal('modal-cert-preview')" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl">
+                    Tutup
+                </button>
+            </div>
+        </div>
+
+        <div id="cert-modal-wrapper" class="max-w-3xl mx-auto bg-white shadow-2xl">
+            <div class="certificate-sheet mx-auto">
+                <div class="cert-border-outer">
+                    <div class="cert-border-inner flex flex-col justify-between text-center">
+                        <div>
+                            <div class="flex justify-between text-[10px] font-mono text-slate-500 mb-4">
+                                <span>No. Ruj: <strong id="print-cert-ref">PPDB.600-3/2/1</strong></span>
+                                <span>No. Siri: <strong id="print-cert-serial">PPDB-2026-0001</strong></span>
+                            </div>
+                            <img src="https://lh3.googleusercontent.com/d/1ASo9AKGhT872yIM3OyRf9nyQb-4Yqdxh" onerror="handleLogoError(this)" alt="Logo PPD Bentong" class="w-24 h-24 mx-auto object-contain mb-3">
+                            <p class="text-xs font-bold tracking-widest text-slate-700 uppercase">Kementerian Pendidikan Malaysia</p>
+                            <h2 class="text-lg font-extrabold tracking-wide text-blue-950 uppercase mt-0.5">Pejabat Pendidikan Daerah Bentong</h2>
+                            <p class="text-[11px] font-semibold text-slate-500">28700 Bentong, Pahang Darul Makmur</p>
+
+                            <div class="my-7">
+                                <h1 id="print-cert-type" class="font-cert-title text-3xl font-extrabold text-amber-700 tracking-wider uppercase">SIJIL PENYERTAAN</h1>
+                                <div class="w-32 h-0.5 bg-amber-500 mx-auto mt-2"></div>
+                            </div>
+
+                            <p class="text-xs text-slate-600 italic">Dengan sukacitanya diperakui bahawa</p>
+                            <h3 id="print-cert-recipient" class="font-cert-serif text-2xl font-bold text-slate-900 uppercase mt-3 tracking-wide">NAMA PENERIMA</h3>
+                            <p id="print-cert-ic-school" class="text-xs font-semibold text-slate-600 mt-1">NO. KP • NAMA SEKOLAH</p>
+
+                            <p class="text-xs text-slate-600 mt-6">telah menyertai dengan jayanya sebagai</p>
+                            <p id="print-cert-role" class="text-sm font-extrabold text-blue-950 uppercase mt-1">PESERTA</p>
+
+                            <p class="text-xs text-slate-600 mt-5">dalam program (<span id="print-cert-category-badge" class="font-bold">Program</span>)</p>
+                            <h4 id="print-cert-program" class="text-base font-extrabold text-slate-900 uppercase max-w-xl mx-auto mt-1.5 leading-snug">TAJUK PROGRAM</h4>
+
+                            <div class="mt-5 text-xs text-slate-700 space-y-1">
+                                <p>Tarikh: <strong id="print-cert-date">-</strong></p>
+                                <p>Tempat: <strong id="print-cert-venue">-</strong></p>
+                            </div>
+                        </div>
+
+                        <div class="pt-10 mt-8 border-t border-slate-200/80 flex items-end justify-between text-left text-xs">
+                            <div>
+                                <p class="text-[11px] text-slate-500">Tarikh Dikeluarkan:</p>
+                                <p id="print-cert-issued-date" class="font-bold text-slate-800">-</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-48 border-b border-slate-800 mb-1.5 mx-auto"></div>
+                                <p class="font-extrabold text-blue-950 uppercase text-[11px]">PEGAWAI PENDIDIKAN DAERAH BENTONG</p>
+                                <p class="text-[10px] text-slate-500">Pejabat Pendidikan Daerah Bentong</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -1488,6 +1304,7 @@
                 id: 1,
                 nama: "Cynthia Yong Li Hui",
                 sekolah: "SJKC Khai Mun Repas",
+                kelas: "Prasekolah Murni",
                 zon: "ZON BANDAR",
                 jawatan: "Ketua PLC Zon Bandar",
                 ic: "840315-06-5428",
@@ -1498,6 +1315,7 @@
                 id: 2,
                 nama: "Komala a/p Seladorry",
                 sekolah: "SJKT Bentong",
+                kelas: "Prasekolah Bestari",
                 zon: "ZON BANDAR",
                 jawatan: "Penyelaras Bersama Zon Bandar",
                 ic: "860722-06-5110",
@@ -1508,6 +1326,7 @@
                 id: 3,
                 nama: "Neermala a/p Doraisamy",
                 sekolah: "SJKT Lurah Bilut",
+                kelas: "Prasekolah Cemerlang",
                 zon: "ZON BILUT",
                 jawatan: "Ketua PLC Zon Bilut",
                 ic: "831109-06-5086",
@@ -1518,6 +1337,7 @@
                 id: 4,
                 nama: "Mazlinda binti Mohmad Rozi",
                 sekolah: "SK Felda Chemomoi",
+                kelas: "Prasekolah Ibnu Sina",
                 zon: "ZON PELANGAI",
                 jawatan: "Ketua PLC Zon Pelangai",
                 ic: "850819-06-5334",
@@ -1528,6 +1348,7 @@
                 id: 5,
                 nama: "Rosmalinda binti Hassan",
                 sekolah: "SK Karak",
+                kelas: "Prasekolah Al-Farabi",
                 zon: "ZON KARAK",
                 jawatan: "Ketua PLC Zon Karak",
                 ic: "820504-06-5292",
@@ -1761,7 +1582,7 @@
                 tajuk: "Bengkel Pemantapan Kurikulum Prasekolah 2026 (KSPK 2026) Daerah Bentong",
                 tarikh: "18/06/2026",
                 tempat: "Dewan Seri Bentong, PPD Bentong",
-                penceramah: "Unit Pemulihan Khas & Prasekolah PPD Bentong",
+                penceramah: "Unit Pemulihan Khas (PIC Prasekolah Pembelajaran) PPD Bentong",
                 status: "Selesai",
                 peserta: "48 / 50 Guru Prasekolah",
                 pautan: "https://drive.google.com"
@@ -1771,7 +1592,7 @@
                 tajuk: "Bengkel Pengesanan Awal & Intervensi Murid Berkeperluan Pemulihan Prasekolah",
                 tarikh: "12/08/2026",
                 tempat: "Bilik Gerakan PPD Bentong",
-                penceramah: "Penolong PPD Unit Pemulihan Khas & Prasekolah",
+                penceramah: "Penolong PPD Unit Pemulihan Khas (PIC Prasekolah Pembelajaran)",
                 status: "Selesai",
                 peserta: "45 / 50 Guru Prasekolah",
                 pautan: "https://drive.google.com"
@@ -1791,13 +1612,13 @@
         const DEFAULT_MEET_DATA = [
             {
                 id: 201,
-                title: "Perjumpaan & Bimbingan Khas Unit Pemulihan Khas Bersama Guru Prasekolah Bentong",
+                title: "Perjumpaan & Bimbingan Khas Unit Pemulihan Khas (PIC Prasekolah Pembelajaran) Bersama Guru Prasekolah Bentong",
                 date: "08/12/2026",
                 time: "3:15 Petang",
                 zon: "SEMUA ZON (DAERAH)",
                 status: "AKTIF",
                 url: "",
-                host: "Penolong PPD Unit Pemulihan Khas & Prasekolah",
+                host: "Penolong PPD Unit Pemulihan Khas (PIC Prasekolah Pembelajaran)",
                 agenda: "Perbincangan penyelarasan data murid pemulihan awal, pelaporan PLC akhir tahun, dan persediaan sesi persekolahan baharu. Sila sertai menggunakan emel DELIMa."
             },
             {
@@ -1808,13 +1629,13 @@
                 zon: "SEMUA ZON (DAERAH)",
                 status: "AKAN DATANG",
                 url: "",
-                host: "Penolong PPD Unit Pemulihan Khas & Prasekolah",
+                host: "Penolong PPD Unit Pemulihan Khas (PIC Prasekolah Pembelajaran)",
                 agenda: "Semakan akhir penghantaran OPR PLC setiap zon dan taklimat bengkel digital."
             }
         ];
 
         const DEFAULT_PERMANENT_MEET = {
-            name: "Bilik Mesyuarat Maya Prasekolah & Pemulihan Khas PPD Bentong",
+            name: "Bilik Mesyuarat Maya Unit Pemulihan Khas (PIC Prasekolah Pembelajaran) PPD Bentong",
             url: "https://meet.google.com"
         };
 
@@ -1925,6 +1746,9 @@
             const adminTabBtn = document.getElementById('auth-tab-admin');
             const guruForm = document.getElementById('form-login-guru');
             const adminForm = document.getElementById('form-login-admin');
+            const resetForm = document.getElementById('form-reset-admin');
+
+            if (resetForm) resetForm.classList.add('hidden');
 
             if (tab === 'guru') {
                 guruTabBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-bold bg-white text-blue-900 shadow-xs border border-slate-200/80 flex items-center justify-center gap-1.5 transition';
@@ -1939,11 +1763,46 @@
             }
         }
 
-        function populateQuickGuruLogin() {
-            const select = document.getElementById('login-quick-guru-select');
-            if (!select) return;
-            select.innerHTML = '<option value="">-- Pilih emel DELIMa guru berdaftar --</option>' +
-                guruData.map(g => `<option value="${escapeHTML(g.emel)}">${escapeHTML(g.nama)} (${escapeHTML(g.emel)})</option>`).join('');
+        function toggleForgotAdminPassword(showReset) {
+            const adminForm = document.getElementById('form-login-admin');
+            const resetForm = document.getElementById('form-reset-admin');
+            const errorBox = document.getElementById('reset-admin-error');
+            if (errorBox) errorBox.classList.add('hidden');
+
+            if (showReset) {
+                if (adminForm) adminForm.classList.add('hidden');
+                if (resetForm) resetForm.classList.remove('hidden');
+            } else {
+                if (resetForm) resetForm.classList.add('hidden');
+                if (adminForm) adminForm.classList.remove('hidden');
+            }
+        }
+
+        function handleResetAdminPassword(event) {
+            event.preventDefault();
+            const verifyCode = document.getElementById('reset-admin-verify-code').value.trim().toUpperCase();
+            const newPass = document.getElementById('reset-admin-new-pass').value;
+            const confirmPass = document.getElementById('reset-admin-confirm-pass').value;
+            const errorBox = document.getElementById('reset-admin-error');
+
+            // Kod pengesahan rasmi PPD Bentong (C010 / PPDBENTONG)
+            const validCodes = ['C010', 'PPDBENTONG', 'PPD-C010', 'MARZIYANA'];
+            if (!validCodes.includes(verifyCode)) {
+                errorBox.textContent = 'Kod pengesahan agensi tidak sah. Sila masukkan kod PPD Bentong yang tepat.';
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            if (newPass !== confirmPass) {
+                errorBox.textContent = 'Pengesahan kata laluan baharu tidak sepadan.';
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            localStorage.setItem('ppd_bentong_admin_pass', newPass);
+            event.target.reset();
+            toggleForgotAdminPassword(false);
+            showToast('Kata laluan Admin PPD berjaya ditetapkan semula! Sila log masuk.', 'success');
         }
 
         function applySessionUI(session) {
@@ -1975,24 +1834,51 @@
                 userEmailEl.textContent = session.email;
             }
 
-            // Jika guru log masuk, pra-pilih nama guru pada bahagian Sijil jika sepadan
-            if (session.role === 'guru' && session.guruName) {
-                const certSelect = document.getElementById('cert-teacher-select');
-                if (certSelect) {
-                    certSelect.value = session.guruName;
+            // Jika guru log masuk, pra-pilih nama guru pada bahagian Sijil dan isi borang kemas kini profil
+            if (session.role === 'guru') {
+                if (session.guruName) {
+                    const certSelect = document.getElementById('cert-teacher-select');
+                    if (certSelect) certSelect.value = session.guruName;
                 }
+                initGuruSelfUpdatePanel();
             }
         }
 
         function handleGuruLogin(event) {
             event.preventDefault();
             const emailInput = document.getElementById('login-delima-email').value.trim().toLowerCase();
+            const passwordInput = document.getElementById('login-delima-password').value;
             const errorBox = document.getElementById('login-guru-error');
 
             if (!emailInput.endsWith('@moe-dl.edu.my')) {
                 errorBox.textContent = 'Sila gunakan emel rasmi DELIMa yang berakhir dengan @moe-dl.edu.my.';
                 errorBox.classList.remove('hidden');
                 return;
+            }
+
+            if (!passwordInput || passwordInput.length < 4) {
+                errorBox.textContent = 'Sila masukkan kata laluan emel DELIMa anda (minimum 4 aksara).';
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            // Sahkan atau simpan kata laluan akaun guru pada pelayar
+            let guruPasswords = {};
+            try {
+                guruPasswords = JSON.parse(localStorage.getItem('ppd_bentong_guru_passwords_v1') || '{}');
+            } catch (e) {
+                guruPasswords = {};
+            }
+
+            if (guruPasswords[emailInput] && guruPasswords[emailInput] !== passwordInput) {
+                errorBox.textContent = 'Kata laluan tidak sepadan dengan rekod log masuk emel DELIMa ini. Sila cuba lagi atau hubungi Admin PPD (Pn. Marziyana).';
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            if (!guruPasswords[emailInput]) {
+                guruPasswords[emailInput] = passwordInput;
+                localStorage.setItem('ppd_bentong_guru_passwords_v1', JSON.stringify(guruPasswords));
             }
 
             errorBox.classList.add('hidden');
@@ -2016,6 +1902,12 @@
             const errorBox = document.getElementById('login-admin-error');
             const savedPass = localStorage.getItem('ppd_bentong_admin_pass') || 'bentong2026';
 
+            if (!adminId) {
+                errorBox.textContent = 'Sila masukkan ID atau emel rasmi pegawai PPD.';
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
             if (adminPass !== savedPass) {
                 errorBox.textContent = 'Kata laluan Admin PPD tidak tepat. Sila cuba lagi.';
                 errorBox.classList.remove('hidden');
@@ -2025,7 +1917,7 @@
             errorBox.classList.add('hidden');
             const session = {
                 role: 'admin',
-                email: adminId || 'admin.prasekolah@moe.gov.my'
+                email: adminId
             };
 
             localStorage.setItem('ppd_bentong_session_v1', JSON.stringify(session));
@@ -2378,7 +2270,7 @@
 
             const filtered = guruData.filter(g => {
                 const matchZon = zon === 'ALL' || (g.zon || '').toUpperCase() === zon;
-                const text = `${g.nama} ${g.sekolah} ${g.zon} ${g.jawatan} ${g.emel}`.toLowerCase();
+                const text = `${g.nama} ${g.sekolah} ${g.kelas || ''} ${g.zon} ${g.jawatan} ${g.emel}`.toLowerCase();
                 const matchSearch = !search || text.includes(search);
                 return matchZon && matchSearch;
             });
@@ -2396,8 +2288,9 @@
                             <span class="text-[11px] font-semibold text-slate-500">${escapeHTML(g.jawatan)}</span>
                         </div>
                         <h3 class="text-base font-bold text-slate-900 mt-2.5">${escapeHTML(g.nama)}</h3>
-                        <p class="text-xs font-semibold text-slate-600 mt-0.5">${escapeHTML(g.sekolah)}</p>
-                        <p class="text-xs text-slate-500 mt-2 truncate">${escapeHTML(g.emel || '-')}</p>
+                        <p class="text-xs font-semibold text-slate-700 mt-0.5">${escapeHTML(g.sekolah)}</p>
+                        <p class="text-xs font-medium text-indigo-700 mt-0.5">Kelas: ${escapeHTML(g.kelas || '-')}</p>
+                        <p class="text-[11px] text-slate-500 mt-2 truncate">${escapeHTML(g.emel || '-')}</p>
                     </div>
                     <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
                         <button onclick="viewTeacherCertificates('${escapeHTML(g.nama)}')" class="text-xs font-bold text-blue-600 hover:text-blue-800">
@@ -2406,6 +2299,98 @@
                     </div>
                 </div>
             `).join('');
+        }
+
+        function initGuruSelfUpdatePanel() {
+            if (!currentSession || currentSession.role !== 'guru') return;
+
+            const today = new Date();
+            const dayOfMonth = today.getDate();
+            const isWindowOpen = dayOfMonth >= 1 && dayOfMonth <= 15;
+            const formattedDate = today.toLocaleDateString('ms-MY', { day: 'numeric', month: 'long', year: 'numeric' });
+
+            const badge = document.getElementById('guru-timeline-status-badge');
+            const todayLabel = document.getElementById('guru-timeline-today-label');
+            const noteEl = document.getElementById('guru-timeline-note');
+            const namaInput = document.getElementById('self-guru-nama');
+            const sekolahInput = document.getElementById('self-guru-sekolah');
+            const kelasInput = document.getElementById('self-guru-kelas');
+            const saveBtn = document.getElementById('btn-save-self-guru');
+
+            if (todayLabel) todayLabel.textContent = `Tarikh hari ini: ${formattedDate}`;
+
+            // Isi data semasa guru jika telah wujud dalam direktori
+            const existing = guruData.find(g => (g.emel || '').toLowerCase() === currentSession.email.toLowerCase());
+            if (existing) {
+                if (namaInput) namaInput.value = existing.nama || '';
+                if (sekolahInput) sekolahInput.value = existing.sekolah || '';
+                if (kelasInput) kelasInput.value = existing.kelas || '';
+            } else {
+                if (namaInput) namaInput.value = '';
+                if (sekolahInput) sekolahInput.value = '';
+                if (kelasInput) kelasInput.value = '';
+            }
+
+            if (isWindowOpen) {
+                if (badge) {
+                    badge.textContent = 'DIBUKA (1HB - 15HB)';
+                    badge.className = 'px-3 py-1 text-xs font-extrabold rounded-full bg-emerald-400 text-slate-950';
+                }
+                if (noteEl) {
+                    noteEl.innerHTML = `<span class="text-emerald-700 font-semibold">Tempoh kemas kini sedang dibuka.</span> Sila semak dan kemas kini Nama Penuh, Nama Sekolah, dan Nama Kelas Prasekolah anda sebelum 15hb bulan ini.`;
+                }
+                [namaInput, sekolahInput, kelasInput, saveBtn].forEach(el => { if (el) el.disabled = false; });
+            } else {
+                if (badge) {
+                    badge.textContent = 'DITUTUP (16HB - AKHIR BULAN)';
+                    badge.className = 'px-3 py-1 text-xs font-extrabold rounded-full bg-amber-400 text-blue-950';
+                }
+                if (noteEl) {
+                    noteEl.innerHTML = `<span class="text-amber-800 font-semibold">Tempoh kemas kini bulanan telah ditutup buat masa ini.</span> Ruang kemas kini akan dibuka semula pada <strong>1hb hingga 15hb bulan hadapan</strong>.`;
+                }
+                [namaInput, sekolahInput, kelasInput, saveBtn].forEach(el => { if (el) el.disabled = true; });
+            }
+        }
+
+        function saveGuruSelfUpdate(event) {
+            event.preventDefault();
+            if (!currentSession || currentSession.role !== 'guru') return;
+
+            const dayOfMonth = new Date().getDate();
+            if (dayOfMonth < 1 || dayOfMonth > 15) {
+                showToast('Kemas kini hanya dibenarkan antara 1hb hingga 15hb setiap bulan.', 'error');
+                return;
+            }
+
+            const nama = document.getElementById('self-guru-nama').value.trim();
+            const sekolah = document.getElementById('self-guru-sekolah').value.trim();
+            const kelas = document.getElementById('self-guru-kelas').value.trim();
+            const email = currentSession.email.toLowerCase();
+
+            const existingIdx = guruData.findIndex(g => (g.emel || '').toLowerCase() === email);
+            if (existingIdx !== -1) {
+                guruData[existingIdx].nama = nama;
+                guruData[existingIdx].sekolah = sekolah;
+                guruData[existingIdx].kelas = kelas;
+            } else {
+                guruData.push({
+                    id: Date.now(),
+                    nama: nama,
+                    sekolah: sekolah,
+                    kelas: kelas,
+                    zon: 'ZON BANDAR',
+                    jawatan: 'Guru Prasekolah',
+                    ic: '-',
+                    emel: email,
+                    telefon: '-'
+                });
+            }
+
+            currentSession.guruName = nama;
+            localStorage.setItem('ppd_bentong_session_v1', JSON.stringify(currentSession));
+            saveState();
+            applyGlobalFilters();
+            showToast('Maklumat profil anda (Nama, Sekolah & Kelas) berjaya dikemas kini!', 'success');
         }
 
         function openAddGuruModal() {
@@ -2418,6 +2403,7 @@
                 id: Date.now(),
                 nama: document.getElementById('new-guru-nama').value.trim(),
                 sekolah: document.getElementById('new-guru-sekolah').value.trim(),
+                kelas: document.getElementById('new-guru-kelas').value.trim(),
                 zon: document.getElementById('new-guru-zon').value,
                 jawatan: document.getElementById('new-guru-jawatan').value.trim() || 'Guru Prasekolah',
                 emel: document.getElementById('new-guru-emel').value.trim(),
@@ -2426,7 +2412,6 @@
             };
             guruData.push(newGuru);
             saveState();
-            populateQuickGuruLogin();
             event.target.reset();
             closeModal('modal-add-guru');
             applyGlobalFilters();
@@ -2493,7 +2478,7 @@
                 tarikh: document.getElementById('new-bengkel-tarikh').value.trim(),
                 status: document.getElementById('new-bengkel-status').value,
                 tempat: document.getElementById('new-bengkel-tempat').value.trim(),
-                penceramah: document.getElementById('new-bengkel-penceramah').value.trim() || 'Unit Pemulihan Khas & Prasekolah',
+                penceramah: document.getElementById('new-bengkel-penceramah').value.trim() || 'Unit Pemulihan Khas (PIC Prasekolah Pembelajaran)',
                 peserta: 'Semua Guru Prasekolah Bentong',
                 pautan: document.getElementById('new-bengkel-pautan').value.trim() || '#'
             };
@@ -2565,7 +2550,7 @@
                 zon: document.getElementById('new-meet-zon').value,
                 status: statusVal,
                 url: permanentMeet.url,
-                host: 'Penolong PPD Unit Pemulihan Khas & Prasekolah',
+                host: 'Penolong PPD Unit Pemulihan Khas (PIC Prasekolah Pembelajaran)',
                 agenda: document.getElementById('new-meet-agenda').value.trim() || 'Sila sertai menggunakan akaun DELIMa rasmi.'
             };
 
@@ -2843,15 +2828,15 @@
                                 id: Date.now() + idx,
                                 nama: cols[0],
                                 sekolah: cols[1] || '-',
-                                zon: (cols[2] || 'ZON BANDAR').toUpperCase(),
-                                jawatan: cols[3] || 'Guru Prasekolah',
-                                ic: cols[4] || '-',
-                                emel: cols[5] || '-',
-                                telefon: cols[6] || '-'
+                                kelas: cols[2] || '-',
+                                zon: (cols[3] || 'ZON BANDAR').toUpperCase(),
+                                jawatan: cols[4] || 'Guru Prasekolah',
+                                ic: cols[5] || '-',
+                                emel: cols[6] || '-',
+                                telefon: cols[7] || '-'
                             });
                         }
                     });
-                    populateQuickGuruLogin();
                 } else if (targetType === 'plc') {
                     rows.forEach((cols, idx) => {
                         if (cols[2] && !cols[8]?.toUpperCase().includes('TEST')) {
@@ -2878,6 +2863,19 @@
             event.target.value = '';
         }
 
+        function downloadGuruCSVTemplate() {
+            const headers = 'NAMA PENUH GURU,NAMA SEKOLAH,NAMA KELAS,ZON,JAWATAN,NO KP,EMEL DELIMA,NO TELEFON';
+            const sample = 'Ahmad bin Abdullah,SK Sulaiman,Prasekolah Ibnu Sina,ZON BANDAR,Guru Prasekolah,850412-06-5214,g-24143207@moe-dl.edu.my,012-3456789';
+            const csvContent = 'data:text/csv;charset=utf-8,' + encodeURIComponent(headers + '\n' + sample);
+            const link = document.createElement('a');
+            link.setAttribute('href', csvContent);
+            link.setAttribute('download', 'Templat_Direktori_Guru_Prasekolah_Bentong.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('Templat CSV Direktori Guru berjaya dimuat turun!', 'success');
+        }
+
         function resetToDefaultData() {
             localStorage.removeItem('ppd_bentong_plc_v1');
             localStorage.removeItem('ppd_bentong_guru_v1');
@@ -2890,12 +2888,26 @@
             showToast('Semua data telah dipulihkan kepada tetapan asal.', 'info');
         }
 
+        function changeAdminPassword(event) {
+            event.preventDefault();
+            const newPass = document.getElementById('new-admin-password').value;
+            const confirmPass = document.getElementById('confirm-admin-password').value;
+
+            if (newPass !== confirmPass) {
+                showToast('Pengesahan kata laluan baharu tidak sepadan.', 'error');
+                return;
+            }
+
+            localStorage.setItem('ppd_bentong_admin_pass', newPass);
+            event.target.reset();
+            showToast('Kata laluan Admin PPD berjaya dikemas kini!', 'success');
+        }
+
         // =========================================================================
         // 10. INISIALISASI APLIKASI SEMASA HALAMAN DIMUATKAN
         // =========================================================================
         window.addEventListener('DOMContentLoaded', () => {
             loadState();
-            populateQuickGuruLogin();
 
             try {
                 const savedSession = localStorage.getItem('ppd_bentong_session_v1');
