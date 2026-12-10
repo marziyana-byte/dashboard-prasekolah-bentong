@@ -806,11 +806,7 @@
                     body: 'Semua guru prasekolah dimohon menyemak dan mengemas kini maklumat Nama Penuh, Sekolah, dan Nama Kelas Prasekolah di tab Profil Saya antara 1hb hingga 15hb setiap bulan.'
                 }
             ])),
-            takwim2027: JSON.parse(localStorage.getItem('ppd_bentong_takwim2027') || JSON.stringify([
-                { id: 'tk-1', month: 'Januari', date: '14/01/2027', title: 'Mesyuarat Penyelarasan Prasekolah Daerah Bentong Bil. 1/2027', category: 'Mesyuarat', target: 'Semua Guru Prasekolah Daerah Bentong', venue: 'Bilik Mesyuarat PPD Bentong' },
-                { id: 'tk-2', month: 'Februari', date: '18/02/2027', title: 'Sesi PLC Zon Bil. 1/2027: Perkongsian Amalan Terbaik PdP', category: 'PLC Zon', target: 'Semua Zon (Bandar, Bilut, Pelangai, Karak)', venue: 'Mengikut Zon Masing-Masing' },
-                { id: 'tk-3', month: 'April', date: '22/04/2027', title: 'Bengkel Pentaksiran Prasekolah & Rekod Eviden Murid 2027', category: 'Bengkel / LDP', target: 'Semua Guru Prasekolah Daerah Bentong', venue: 'Dewan Seri Zamrud, PPD Bentong' }
-            ])),
+            takwim2027: JSON.parse(localStorage.getItem('ppd_bentong_takwim2027_v2') || '[]'),
             guruList: JSON.parse(localStorage.getItem('ppd_bentong_guru') || JSON.stringify([
                 { nama: 'Marziyana binti Awang', sekolah: 'PPD Bentong', kelas: 'Unit Pemulihan Khas', zon: 'ZON BANDAR', emel: 'ppd-c010-cm42@moe-dl.edu.my', ic: '791212-06-5118' },
                 { nama: 'Ahmad bin Abdullah', sekolah: 'SK Sulaiman', kelas: 'Prasekolah Ibnu Sina', zon: 'ZON BANDAR', emel: 'g-24143207@moe-dl.edu.my', ic: '850412-06-5214' }
@@ -1078,17 +1074,40 @@
 
         function renderTakwim2027() {
             const container = document.getElementById('takwim-list');
+            const isAdmin = state.currentUser && state.currentUser.role === 'admin';
+
+            if (!state.takwim2027.length) {
+                container.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-xs text-slate-500 border border-slate-200 space-y-1">
+                    <p class="font-bold text-slate-700">Takwim Prasekolah Daerah Bentong 2027 belum dimuat naik.</p>
+                    <p>${isAdmin ? 'Klik butang "+ Tambah Acara Takwim 2027" di atas untuk memasukkan perancangan takwim rasmi.' : 'Sila rujuk semula ruangan ini setelah takwim rasmi 2027 dikemas kini oleh PPD Bentong.'}</p>
+                </div>`;
+                return;
+            }
+
             container.innerHTML = state.takwim2027.map(item => `
-                <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200 space-y-2">
-                    <div class="flex items-center justify-between text-[10px] font-bold">
-                        <span class="px-2.5 py-0.5 bg-indigo-50 text-indigo-800 rounded-full">${item.month} 2027</span>
-                        <span class="text-slate-500">${item.date}</span>
+                <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200 flex flex-col justify-between gap-2">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-[10px] font-bold">
+                            <span class="px-2.5 py-0.5 bg-indigo-50 text-indigo-800 rounded-full">${item.month} 2027</span>
+                            <span class="text-slate-500">${item.date}</span>
+                        </div>
+                        <h3 class="text-sm font-extrabold text-blue-950">${item.title}</h3>
+                        <p class="text-[11px] text-slate-600"><strong>Kategori:</strong> ${item.category}</p>
+                        <p class="text-[11px] text-slate-600"><strong>Sasaran:</strong> ${item.target}</p>
+                        <p class="text-[11px] text-slate-600"><strong>Tempat:</strong> ${item.venue}</p>
                     </div>
-                    <h3 class="text-sm font-extrabold text-blue-950">${item.title}</h3>
-                    <p class="text-[11px] text-slate-600"><strong>Kategori:</strong> ${item.category}</p>
-                    <p class="text-[11px] text-slate-600"><strong>Tempat:</strong> ${item.venue}</p>
+                    ${isAdmin ? `<div class="pt-2 border-t border-slate-100 flex justify-end">
+                        <button type="button" onclick="deleteTakwimItem('${item.id}')" class="text-[11px] font-bold text-rose-600 hover:underline">Padam Acara</button>
+                    </div>` : ''}
                 </div>
             `).join('');
+        }
+
+        function deleteTakwimItem(id) {
+            state.takwim2027 = state.takwim2027.filter(item => item.id !== id);
+            localStorage.setItem('ppd_bentong_takwim2027_v2', JSON.stringify(state.takwim2027));
+            renderTakwim2027();
+            showToast('Acara takwim telah dipadam.', 'info');
         }
 
         function saveNewTakwim(event) {
@@ -1102,7 +1121,8 @@
                 target: document.getElementById('new-takwim-target').value.trim(),
                 venue: document.getElementById('new-takwim-venue').value.trim()
             });
-            localStorage.setItem('ppd_bentong_takwim2027', JSON.stringify(state.takwim2027));
+            localStorage.setItem('ppd_bentong_takwim2027_v2', JSON.stringify(state.takwim2027));
+            event.target.reset();
             closeModal('modal-add-takwim');
             renderTakwim2027();
             showToast('Acara Takwim 2027 berjaya disimpan.', 'success');
