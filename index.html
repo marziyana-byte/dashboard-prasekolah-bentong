@@ -361,6 +361,13 @@
                             <h3 class="text-sm font-extrabold text-blue-950 mb-1">2. Tandatangan Digital Tuan PPD Bentong</h3>
                             <p class="text-slate-500 mb-2">Muat naik imej tandatangan <strong>Hanifah bin Hj Veerankutty, SMP.</strong> (format PNG berlatar lutsinar digalakkan) untuk dipaparkan secara automatik pada semua sijil.</p>
                             <input type="file" accept="image/*" onchange="handleSignatureUpload(event)" class="w-full text-xs border border-slate-200 rounded-xl p-2">
+                            <div id="admin-sig-preview-box" class="mt-2 hidden p-2.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <img id="admin-sig-preview-img" src="" alt="Pratonton Tandatangan" class="h-10 object-contain bg-white px-2 py-1 rounded border border-slate-200">
+                                    <span class="text-[11px] font-semibold text-emerald-700">Tandatangan aktif disimpan</span>
+                                </div>
+                                <button type="button" onclick="removePpdSignature()" class="text-[11px] font-bold text-rose-600 hover:underline">Padam</button>
+                            </div>
                         </div>
                         <hr class="border-slate-100">
                         <form onsubmit="changeAdminPassword(event)" class="space-y-2.5">
@@ -478,9 +485,14 @@
     <!-- MODAL PRATONTON & CETAKAN SIJIL RASMI A4 -->
     <div id="modal-certificate" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl overflow-hidden my-auto">
-            <div class="no-print bg-blue-950 text-white px-5 py-3.5 flex items-center justify-between">
+            <div class="no-print bg-blue-950 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
                 <h3 class="text-sm font-bold">Pratonton Sijil Rasmi PPD Bentong (Format A4)</h3>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <label class="admin-only hidden cursor-pointer px-3 py-1.5 bg-emerald-500 hover:bg-emerald-400 text-blue-950 text-xs font-extrabold rounded-xl flex items-center gap-1.5 transition">
+                        <i data-lucide="pen-tool" class="w-3.5 h-3.5"></i>
+                        <span>Muat Naik Tandatangan Tuan PPD</span>
+                        <input type="file" accept="image/*" onchange="handleSignatureUpload(event)" class="hidden">
+                    </label>
                     <button type="button" onclick="window.print()" class="px-3.5 py-1.5 bg-amber-400 hover:bg-amber-300 text-blue-950 text-xs font-extrabold rounded-xl flex items-center gap-1.5">
                         <i data-lucide="printer" class="w-3.5 h-3.5"></i>
                         <span>Cetak / Simpan PDF</span>
@@ -1369,6 +1381,17 @@
                     ${email !== PIC_EMAIL ? `<button type="button" onclick="removeTaskForceEmail('${email}')" class="text-rose-600 font-bold">Buang</button>` : '<span class="text-[10px] text-blue-800 font-bold">PIC</span>'}
                 </li>
             `).join('');
+
+            const previewBox = document.getElementById('admin-sig-preview-box');
+            const previewImg = document.getElementById('admin-sig-preview-img');
+            if (previewBox && previewImg) {
+                if (state.ppdSignatureDataUrl) {
+                    previewImg.src = state.ppdSignatureDataUrl;
+                    previewBox.classList.remove('hidden');
+                } else {
+                    previewBox.classList.add('hidden');
+                }
+            }
         }
 
         function addTaskForceEmail(event) {
@@ -1397,9 +1420,24 @@
             reader.onload = e => {
                 state.ppdSignatureDataUrl = e.target.result;
                 localStorage.setItem('ppd_bentong_signature', state.ppdSignatureDataUrl);
+                const certSigImg = document.getElementById('cert-signature-img');
+                if (certSigImg) {
+                    certSigImg.src = state.ppdSignatureDataUrl;
+                    certSigImg.classList.remove('hidden');
+                }
+                renderAdminSettings();
                 showToast('Imej tandatangan Tuan PPD berjaya disimpan untuk semua sijil.', 'success');
             };
             reader.readAsDataURL(file);
+        }
+
+        function removePpdSignature() {
+            state.ppdSignatureDataUrl = '';
+            localStorage.removeItem('ppd_bentong_signature');
+            const certSigImg = document.getElementById('cert-signature-img');
+            if (certSigImg) certSigImg.classList.add('hidden');
+            renderAdminSettings();
+            showToast('Imej tandatangan Tuan PPD telah dipadam.', 'info');
         }
 
         function changeAdminPassword(event) {
