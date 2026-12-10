@@ -415,8 +415,9 @@
                         <select id="new-plc-zon" onchange="populatePLCGuruChecklist()" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
                             <option value="ZON BANDAR">ZON BANDAR</option>
                             <option value="ZON BILUT">ZON BILUT</option>
-                            <option value="ZON PELANGAI">ZON PELANGAI</option>
                             <option value="ZON KARAK">ZON KARAK</option>
+                            <option value="ZON KETARI">ZON KETARI</option>
+                            <option value="ZON PELANGAI">ZON PELANGAI</option>
                         </select>
                     </div>
                     <div>
@@ -670,8 +671,9 @@
                         <select id="new-guru-zon" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
                             <option value="ZON BANDAR">ZON BANDAR</option>
                             <option value="ZON BILUT">ZON BILUT</option>
-                            <option value="ZON PELANGAI">ZON PELANGAI</option>
                             <option value="ZON KARAK">ZON KARAK</option>
+                            <option value="ZON KETARI">ZON KETARI</option>
+                            <option value="ZON PELANGAI">ZON PELANGAI</option>
                         </select>
                     </div>
                     <div>
@@ -807,9 +809,68 @@
                 }
             ])),
             takwim2027: JSON.parse(localStorage.getItem('ppd_bentong_takwim2027_v2') || '[]'),
-            guruList: JSON.parse(localStorage.getItem('ppd_bentong_guru') || JSON.stringify([
-                { nama: 'Marziyana binti Awang', sekolah: 'PPD Bentong', kelas: 'Unit Pemulihan Khas', zon: 'ZON BANDAR', emel: 'ppd-c010-cm42@moe-dl.edu.my', ic: '791212-06-5118' },
-                { nama: 'Ahmad bin Abdullah', sekolah: 'SK Sulaiman', kelas: 'Prasekolah Ibnu Sina', zon: 'ZON BANDAR', emel: 'g-24143207@moe-dl.edu.my', ic: '850412-06-5214' }
+            guruList: JSON.parse(localStorage.getItem('ppd_bentong_guru_v2') || JSON.stringify([
+                { sekolah: 'SEKOLAH JENIS KEBANGSAAN (CINA) BUKIT TINGGI', nama: 'AIK YIN HUI', kelas: 'CEMERLANG', zon: 'ZON KETARI', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH JENIS KEBANGSAAN (CINA) KARAK', nama: 'HO PEI LING', kelas: 'PELANGI', zon: 'ZON KARAK', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH JENIS KEBANGSAAN (CINA) KARAK', nama: 'TEO JIA YI', kelas: 'MATAHARI', zon: 'ZON KARAK', emel: '', isTaskForce: true },
+                { sekolah: 'SEKOLAH JENIS KEBANGSAAN (CINA) KETARI', nama: 'CHAN SHU YUAN', kelas: 'LOVE', zon: 'ZON KETARI', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH JENIS KEBANGSAAN (CINA) KETARI', nama: 'HOW SHIH JUI', kelas: 'SAYANG', zon: 'ZON KETARI', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH JENIS KEBANGSAAN (CINA) KHAI MUN CHAMANG', nama: 'CHA CHEOW LENG', kelas: 'EDUWIS', zon: 'ZON BANDAR', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH JENIS KEBANGSAAN (CINA) KHAI MUN PAGI', nama: 'LEE PEI KUAN', kelas: 'TEKUN', zon: 'ZON BANDAR', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH JENIS KEBANGSAAN (CINA) KHAI MUN PAGI', nama: 'SEONG YIN FUN', kelas: 'SETIA', zon: 'ZON BANDAR', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH JENIS KEBANGSAAN (CINA) KHAI MUN REPAS', nama: 'CYNTHIA YONG LI HUI', kelas: 'BESTARI', zon: 'ZON KETARI', emel: '', isTaskForce: true },
+                { sekolah: 'SEKOLAH JENIS KEBANGSAAN (CINA) LURAH BILUT', nama: 'NGA WEN YI', kelas: 'PENYAYANG', zon: 'ZON BILUT', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH JENIS KEBANGSAAN (CINA) MANCHIS', nama: 'YANG MEI FOONG', kelas: 'CERDIK', zon: 'ZON PELANGAI', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH JENIS KEBANGSAAN (CINA) PERTING', nama: 'SEONG YIN MEI', kelas: 'ORKID', zon: 'ZON BANDAR', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH JENIS KEBANGSAAN (CINA) PERTING', nama: 'WONG HUEY YUN', kelas: 'MAWAR', zon: 'ZON BANDAR', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH JENIS KEBANGSAAN (CINA) SUNGAI DUA', nama: 'TAN BEE PENG', kelas: 'PELANGI', zon: 'ZON KARAK', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH JENIS KEBANGSAAN (CINA) SUNGAI PENJURING', nama: 'LOW ALICIA', kelas: 'PELANGI', zon: 'ZON BILUT', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH JENIS KEBANGSAAN (CINA) TELEMONG', nama: 'SHEE LAI PENG', kelas: 'MERAH', zon: 'ZON PELANGAI', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH JENIS KEBANGSAAN (TAMIL) BENTONG', nama: 'KOMALA A/P SELADORRY', kelas: 'VALLUNAR', zon: 'ZON BANDAR', emel: '', isTaskForce: true },
+                { sekolah: 'SEKOLAH JENIS KEBANGSAAN (TAMIL) KARAK', nama: 'SENNAMMAH A/P GANEISAN', kelas: 'SURIA', zon: 'ZON KARAK', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH JENIS KEBANGSAAN (TAMIL) LADANG RENJOK', nama: 'THARSHINY THURAIKKANNEN', kelas: 'VIVEKANANDA', zon: 'ZON PELANGAI', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH JENIS KEBANGSAAN (TAMIL) LURAH BILUT', nama: 'NEERMALA A/P DORAISAMY', kelas: 'BARATHI', zon: 'ZON BILUT', emel: '', isTaskForce: true },
+                { sekolah: 'SEKOLAH JENIS KEBANGSAAN (TAMIL) SRI TELEMONG', nama: 'YASENI A/P PALAMASELVAM', kelas: 'SRI BAVAN', zon: 'ZON PELANGAI', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) CHEMOMOI', nama: 'MAZLINDA BINTI MOHMAD ROZI', kelas: 'NAJIHIN', zon: 'ZON PELANGAI', emel: '', isTaskForce: true },
+                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) CHEMOMOI', nama: 'NURSHAM SYAZWANI BINTI SABUDIN SAM', kelas: 'SHATIRIN', zon: 'ZON PELANGAI', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) CHEMOMOI', nama: 'SITI FATIMAH NOR BINTI ABDUL MALEK', kelas: "AZKIYA'", zon: 'ZON PELANGAI', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) KAMPUNG SERTIK', nama: 'RASEDAH BINTI ABDUL RASHID', kelas: 'ADNIN', zon: 'ZON KARAK', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) KAMPUNG SERTIK', nama: 'SUHANA BINTI HARUN', kelas: 'SALAM', zon: 'ZON KARAK', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) KEMASUL', nama: 'NUR ATIQA BINTI AB AZIZ', kelas: 'MUMTAZIN', zon: 'ZON BILUT', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) KEMASUL', nama: 'TENGKU NORAZAM BINTI TENGKU AHMAD', kelas: 'FAALIHIN', zon: 'ZON PELANGAI', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) LURAH BILUT', nama: 'HAIDA NADZIRAIZATI BINTI HAIRUDDIN', kelas: 'IBNU KHALDUN', zon: 'ZON BILUT', emel: '', isTaskForce: true },
+                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) LURAH BILUT', nama: 'SITI NURSHAHIRA AINI BINTI MUHAMMAD', kelas: 'IBNU SINA', zon: 'ZON BILUT', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) MEMPAGA 1', nama: 'HALIMAHTUN BINTI MAT LELA', kelas: 'AL FARABI', zon: 'ZON BILUT', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) MEMPAGA 1', nama: 'MOHD QUSYAIRI BIN ZULKIFLI', kelas: 'AL BIRUNI', zon: 'ZON BILUT', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) MEMPAGA 2', nama: 'NAZIFAH BINTI ZAINOL ABIDIN', kelas: 'TABLIGH', zon: 'ZON BILUT', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) MEMPAGA 2', nama: 'NORAZIMAH BINTI JALIL @ AMAT', kelas: 'AMANAH', zon: 'ZON BILUT', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) MEMPAGA 2', nama: 'NORUL SYIFA BINTI MOHD SALEH', kelas: 'SIDDIQ', zon: 'ZON BILUT', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) MEMPAGA 2', nama: 'SHAZILAWANI BINTI ZAINAL ABIDIN', kelas: 'FATHONAH', zon: 'ZON BILUT', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) SG KEMAHAL', nama: 'NURFADILA BINTI CHE` SAT', kelas: 'SINAR', zon: 'ZON PELANGAI', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN BUKIT PIATU', nama: 'ROZIEMARHAYANIE BT RUSLAN', kelas: 'AL KINDI', zon: 'ZON KETARI', emel: '', isTaskForce: true },
+                { sekolah: 'SEKOLAH KEBANGSAAN BUKIT PIATU', nama: 'SITI NURFARAHANA BINTI JAUHARI', kelas: 'AL RAZI', zon: 'ZON KETARI', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN JAMBU RIAS', nama: 'ROSMALINDA BINTI HASSAN', kelas: 'PINTAR', zon: 'ZON KARAK', emel: '', isTaskForce: true },
+                { sekolah: 'SEKOLAH KEBANGSAAN JANDA BAIK', nama: 'DAVIANA SEA', kelas: 'TUNAS WAWASAN', zon: 'ZON KETARI', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN KAMPUNG SHAFIE', nama: 'ROHAIZAWATI BINTI RUSLY', kelas: 'TUNAS WAWASAN', zon: 'ZON PELANGAI', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN KARAK', nama: 'ROHAYA BINTI MOHAMED', kelas: 'IBNU KHALDUN', zon: 'ZON KARAK', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN KARAK', nama: 'ROZITA BINTI PAK WAN CHEK', kelas: 'IBNU RUSYD', zon: 'ZON KARAK', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN KARAK', nama: 'SHAARI BIN OTHMAN', kelas: 'IBNU SINA', zon: 'ZON KARAK', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN LEBU', nama: 'MOHD DANIEL ADHA BIN MOHD NAZRI', kelas: 'MUTIARA', zon: 'ZON BILUT', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN LEBU', nama: 'SURYATI BINTI MANSOR', kelas: 'DELIMA', zon: 'ZON BILUT', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN LENTANG', nama: 'MUHAMMAD ASYRAF FANSURIE BIN MOHD SAPRI', kelas: 'AS-SYAFIE', zon: 'ZON KETARI', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN PELANGAI', nama: 'NOR ANIS BINTI ROS', kelas: 'TUNAS GEMILANG', zon: 'ZON PELANGAI', emel: '', isTaskForce: true },
+                { sekolah: 'SEKOLAH KEBANGSAAN SG MARONG', nama: 'NOOR LIDA BT ABD JAMIL', kelas: 'MUTIARA', zon: 'ZON BANDAR', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN SG MARONG', nama: 'NORHAYATI BINTI YAACOB', kelas: 'TUNAS PERMATA (INTEGRASI)', zon: 'ZON BANDAR', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN SG MARONG', nama: 'SITI NUR AFIZAH BINTI ABDUL RASHID', kelas: 'INTAN', zon: 'ZON BANDAR', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN SIMPANG PELANGAI', nama: 'NUR FATIN NAJIHA BINTI YAHAYA', kelas: 'PERMATA BESTARI', zon: 'ZON PELANGAI', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN SRI LAYANG', nama: 'MOHD MAS AIMAN BIN MASRY', kelas: 'BESTARI', zon: 'ZON KETARI', emel: '', isTaskForce: true },
+                { sekolah: 'SEKOLAH KEBANGSAAN SRI LAYANG', nama: 'SITI NURJANNAH BINTI ADNAN', kelas: 'GEMILANG', zon: 'ZON KETARI', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN SULAIMAN', nama: 'NOR HASLIZAN BINTI ISHAK', kelas: 'AL-SUFI', zon: 'ZON BANDAR', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN SULAIMAN', nama: 'NURUL AFIAH BINTI MAT KANDAR', kelas: 'AL KINDI', zon: 'ZON BANDAR', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN SULAIMAN', nama: 'ROGAYAH BINTI YAHYA', kelas: 'AL JAHIZ', zon: 'ZON BANDAR', emel: '', isTaskForce: true },
+                { sekolah: 'SEKOLAH KEBANGSAAN SUNGAI DUA', nama: 'ANIE A/P THAN II', kelas: 'MUTIARA', zon: 'ZON KARAK', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN TUANKU FATIMAH', nama: 'FARAHATUN NAILAH BINTI MANSOR', kelas: 'ADNIN', zon: 'ZON BANDAR', emel: '', isTaskForce: false },
+                { sekolah: 'SEKOLAH KEBANGSAAN TUANKU FATIMAH', nama: 'MUZIYANI BINTI ABDUL MULOK', kelas: 'FIRDAUS', zon: 'ZON BANDAR', emel: '', isTaskForce: false }
             ])),
             plcRecords: JSON.parse(localStorage.getItem('ppd_bentong_plc') || JSON.stringify([
                 {
@@ -1162,14 +1223,16 @@
         }
 
         function populatePLCGuruChecklist() {
-            const selectedZon = document.getElementById('new-plc-zon').value;
+            const selectedZon = document.getElementById('new-plc-zon').value.trim().toUpperCase();
             const listEl = document.getElementById('plc-guru-checklist');
-            const zonGurus = state.guruList.filter(g => g.zon === selectedZon);
+            const zonGurus = state.guruList
+                .filter(g => (g.zon || '').trim().toUpperCase() === selectedZon)
+                .sort((a, b) => a.nama.localeCompare(b.nama));
             listEl.innerHTML = zonGurus.length
                 ? zonGurus.map(g => `
-                    <label class="flex items-center gap-2 text-xs text-slate-700">
-                        <input type="checkbox" value="${g.nama}" checked class="plc-attendee-chk rounded text-blue-900">
-                        <span>${g.nama} (${g.sekolah})</span>
+                    <label class="flex items-start gap-2 text-xs text-slate-700 p-1.5 rounded-lg hover:bg-white cursor-pointer">
+                        <input type="checkbox" value="${g.nama}" checked class="plc-attendee-chk mt-0.5 rounded text-blue-900">
+                        <span class="leading-tight"><strong>${g.nama}</strong><br><span class="text-[10px] text-slate-500">${g.sekolah}</span></span>
                     </label>
                 `).join('')
                 : '<p class="text-[11px] text-slate-400">Tiada senarai guru berdaftar dalam zon ini.</p>';
@@ -1279,7 +1342,7 @@
                     ic: ''
                 });
             }
-            localStorage.setItem('ppd_bentong_guru', JSON.stringify(state.guruList));
+            localStorage.setItem('ppd_bentong_guru_v2', JSON.stringify(state.guruList));
             document.getElementById('user-display-name').textContent = state.currentUser.nama;
             showToast('Profil anda berjaya dikemas kini.', 'success');
         }
@@ -1307,7 +1370,7 @@
                 emel: document.getElementById('new-guru-emel').value.trim().toLowerCase(),
                 ic: ''
             });
-            localStorage.setItem('ppd_bentong_guru', JSON.stringify(state.guruList));
+            localStorage.setItem('ppd_bentong_guru_v2', JSON.stringify(state.guruList));
             closeModal('modal-add-guru');
             renderDirektori();
             showToast('Guru baharu berjaya ditambah.', 'success');
@@ -1471,10 +1534,31 @@
 
         async function syncGoogleSheetsData() {
             try {
-                const url = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:json`;
+                const url = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:json&sheet=Direktori`;
                 const res = await fetch(url);
                 if (!res.ok) throw new Error('Ralat capaian Google Sheets');
-                showToast('Data Google Sheets berjaya disegerakkan.', 'success');
+                const text = await res.text();
+                const jsonStr = text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1);
+                const data = JSON.parse(jsonStr);
+                if (data && data.table && Array.isArray(data.table.rows)) {
+                    const parsedGurus = data.table.rows
+                        .map(r => {
+                            const c = r.c || [];
+                            const sekolah = c[0] && c[0].v ? String(c[0].v).trim() : '';
+                            const nama = c[1] && c[1].v ? String(c[1].v).trim() : '';
+                            const kelas = c[2] && c[2].v ? String(c[2].v).trim() : '';
+                            const zon = c[3] && c[3].v ? String(c[3].v).trim().toUpperCase() : '';
+                            const isTaskForce = c[8] && (c[8].v === true || String(c[8].v).toUpperCase() === 'TRUE');
+                            return { sekolah, nama, kelas, zon, emel: '', isTaskForce };
+                        })
+                        .filter(g => g.nama && g.nama.toUpperCase() !== 'NAMA PENUH GURU');
+                    if (parsedGurus.length > 0) {
+                        state.guruList = parsedGurus;
+                        localStorage.setItem('ppd_bentong_guru_v2', JSON.stringify(state.guruList));
+                        renderDirektori();
+                    }
+                }
+                showToast(`Data Google Sheets (${state.guruList.length} guru) berjaya disegerakkan.`, 'success');
             } catch (err) {
                 showToast('Pastikan Google Sheets ditetapkan kepada "Anyone with the link (Viewer)".', 'error');
             }
