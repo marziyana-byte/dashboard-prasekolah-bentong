@@ -160,6 +160,10 @@
                         <p id="user-display-name" class="font-bold text-white leading-tight">Pengguna</p>
                         <p id="user-display-role" class="text-[10px] text-amber-300 font-semibold">Peranan</p>
                     </div>
+                    <button type="button" id="btn-admin-preview-guru" onclick="toggleAdminPreviewMode()" class="hidden px-3 py-2 bg-amber-400 hover:bg-amber-300 text-blue-950 font-bold rounded-xl shadow-xs transition flex items-center gap-1">
+                        <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                        <span>Lihat Paparan Guru</span>
+                    </button>
                     <button type="button" onclick="handleLogout()" class="px-3 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl shadow-xs transition flex items-center gap-1">
                         <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
                         <span>Keluar</span>
@@ -227,21 +231,57 @@
                 <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                     <div>
                         <h2 class="text-base font-extrabold text-blue-950">Takwim Prasekolah (Pembelajaran) Daerah Bentong 2027</h2>
-                        <p class="text-xs text-slate-500 mt-0.5">Perancangan mesyuarat, sesi PLC zon, dan bengkel peningkatan profesionalisme guru prasekolah sesi 2027.</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Perancangan mesyuarat, sesi PLC zon, dan bengkel peningkatan profesionalisme guru prasekolah sesi 2027 dalam paparan kalendar.</p>
                     </div>
                     <button type="button" onclick="openModal('modal-add-takwim')" class="admin-only hidden px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold rounded-xl shadow-xs transition">
                         + Tambah Acara Takwim 2027
                     </button>
                 </div>
-                <div id="takwim-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+                <!-- Navigasi Bulan Kalendar 2027 -->
+                <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <button type="button" onclick="changeTakwimMonth(-1)" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition flex items-center gap-1">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                            <span>Bulan Sebelum</span>
+                        </button>
+                        <h3 id="takwim-calendar-heading" class="text-sm sm:text-base font-extrabold text-blue-950">Januari 2027</h3>
+                        <button type="button" onclick="changeTakwimMonth(1)" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition flex items-center gap-1">
+                            <span>Bulan Seterusnya</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Grid Kalendar -->
+                    <div class="overflow-x-auto">
+                        <div class="min-w-[640px]">
+                            <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-slate-600 mb-1">
+                                <div class="py-2 bg-slate-50 rounded-lg">Ahd</div>
+                                <div class="py-2 bg-slate-50 rounded-lg">Isn</div>
+                                <div class="py-2 bg-slate-50 rounded-lg">Sel</div>
+                                <div class="py-2 bg-slate-50 rounded-lg">Rab</div>
+                                <div class="py-2 bg-slate-50 rounded-lg">Kha</div>
+                                <div class="py-2 bg-slate-50 rounded-lg">Jum</div>
+                                <div class="py-2 bg-slate-50 rounded-lg">Sab</div>
+                            </div>
+                            <div id="takwim-calendar-grid" class="grid grid-cols-7 gap-1"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Senarai Ringkas Acara Bulan Terpilih -->
+                <div class="space-y-2">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 px-1">Senarai Acara Bulan <span id="takwim-list-month-label">Januari 2027</span></h3>
+                    <div id="takwim-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
             </section>
 
-            <!-- TAB 3: REKOD & OPR PLC (TASK FORCE & ADMIN SAHAJA) -->
+            <!-- TAB 3: REKOD & OPR PLC -->
             <section id="tab-plc" class="hidden space-y-5">
                 <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                     <div>
-                        <h2 class="text-base font-extrabold text-blue-950">Pelaporan One Page Report (OPR) PLC Zon</h2>
-                        <p class="text-xs text-slate-500 mt-0.5">Ruangan khusus untuk Team Task Force PLC menghantar laporan bergambar dan kehadiran zon.</p>
+                        <h2 class="text-base font-extrabold text-blue-950">Rekod &amp; Laporan OPR PLC Daerah Bentong</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Ruangan khusus untuk Team Task Force PLC menghantar laporan OPR dan menjana sijil PLC automatik.</p>
                     </div>
                     <button type="button" onclick="openAddPLCModal()" class="px-4 py-2 bg-blue-900 hover:bg-blue-950 text-white text-xs font-bold rounded-xl shadow-xs transition">
                         + Input OPR PLC (Task Force)
@@ -250,36 +290,36 @@
                 <div id="plc-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
             </section>
 
-            <!-- TAB 4: PROFIL SAYA (GARIS MASA 1HB - 15HB) -->
+            <!-- TAB 4: PROFIL SAYA (1hb–15hb) -->
             <section id="tab-profil" class="hidden space-y-5">
-                <div class="bg-white rounded-2xl p-6 shadow-xs border border-slate-200 max-w-2xl mx-auto space-y-4">
-                    <div class="border-b border-slate-100 pb-4">
-                        <h2 class="text-base font-extrabold text-blue-950">Kemas Kini Profil Guru Prasekolah</h2>
-                        <p class="text-xs text-slate-500 mt-0.5">Tempoh kemas kini maklumat dibuka pada <strong>1hb hingga 15hb setiap bulan</strong> sahaja.</p>
+                <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200 space-y-4">
+                    <div>
+                        <h2 class="text-base font-extrabold text-blue-950">Profil Saya (Kemaskini 1hb–15hb Setiap Bulan)</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Sila pastikan nama penuh, sekolah, dan nama kelas prasekolah anda tepat untuk tujuan sijil dan rekod PPD.</p>
                     </div>
-                    <div id="profil-timeline-banner" class="p-3.5 rounded-xl text-xs font-medium"></div>
-                    <form onsubmit="saveOwnGuruProfile(event)" class="space-y-3 text-xs">
+                    <div id="profil-timeline-banner" class="p-3.5 rounded-xl text-xs font-medium bg-amber-50 text-amber-950 border border-amber-200">
+                        Status kemas kini profil sedang disemak...
+                    </div>
+                    <form onsubmit="saveOwnGuruProfile(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                         <div>
                             <label class="block font-bold text-slate-700 mb-1">Emel DELIMa</label>
-                            <input type="text" id="profil-emel" readonly class="w-full px-3.5 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-slate-500">
+                            <input type="email" id="profil-emel" readonly class="w-full px-3.5 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-slate-600">
                         </div>
                         <div>
-                            <label class="block font-bold text-slate-700 mb-1">Nama Penuh Guru *</label>
+                            <label class="block font-bold text-slate-700 mb-1">Nama Penuh *</label>
                             <input type="text" id="profil-nama" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl">
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block font-bold text-slate-700 mb-1">Nama Sekolah *</label>
-                                <input type="text" id="profil-sekolah" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl">
-                            </div>
-                            <div>
-                                <label class="block font-bold text-slate-700 mb-1">Nama Kelas Prasekolah *</label>
-                                <input type="text" id="profil-kelas" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl">
-                            </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Sekolah *</label>
+                            <input type="text" id="profil-sekolah" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl">
                         </div>
-                        <div class="pt-2">
-                            <button type="submit" id="btn-save-profil" class="w-full py-2.5 bg-blue-900 hover:bg-blue-950 text-white font-bold rounded-xl transition">
-                                Simpan Kemas Kini Profil
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Nama Kelas Prasekolah *</label>
+                            <input type="text" id="profil-kelas" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl">
+                        </div>
+                        <div class="md:col-span-2 flex justify-end">
+                            <button type="submit" id="btn-save-profil" class="px-5 py-2.5 bg-blue-900 hover:bg-blue-950 text-white font-bold rounded-xl shadow-xs transition">
+                                Simpan Kemaskini Profil
                             </button>
                         </div>
                     </form>
@@ -334,11 +374,27 @@
 
             <!-- TAB 7: SIJIL DIGITAL -->
             <section id="tab-sijil" class="hidden space-y-5">
-                <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200">
-                    <h2 class="text-base font-extrabold text-blue-950">Sijil Penyertaan &amp; Penghargaan Digital</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">Guru boleh memuat turun atau mencetak sijil rasmi A4 milik sendiri yang telah disahkan oleh Pegawai Pendidikan Daerah Bentong.</p>
+                <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-base font-extrabold text-blue-950">Sijil Penyertaan &amp; Penghargaan Digital</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Guru boleh menuntut sijil bengkel/seminar dalam tempoh <strong>24 jam</strong> selepas dibuka. Sijil PLC dijana automatik selepas laporan OPR dihantar.</p>
+                    </div>
+                    <button type="button" onclick="openModal('modal-add-cert-event')" class="admin-only hidden px-4 py-2 bg-amber-500 hover:bg-amber-600 text-blue-950 text-xs font-extrabold rounded-xl shadow-xs transition">
+                        + Buka Tuntutan Sijil (24 Jam)
+                    </button>
                 </div>
-                <div id="sijil-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+                <!-- Senarai Sesi Tuntutan Sijil Bengkel / Seminar (24 Jam) -->
+                <div class="space-y-3">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 px-1">Tuntutan Sijil Bengkel / Seminar Aktif (Tempoh 24 Jam)</h3>
+                    <div id="cert-events-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+
+                <!-- Senarai Sijil Digital Yang Telah Dijana -->
+                <div class="space-y-3 pt-2">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 px-1">Sijil Digital Saya / Rekod Sijil Dijana</h3>
+                    <div id="sijil-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
             </section>
 
             <!-- TAB 8: TETAPAN ADMIN -->
@@ -372,7 +428,7 @@
                         <hr class="border-slate-100">
                         <form onsubmit="changeAdminPassword(event)" class="space-y-2.5">
                             <h3 class="text-sm font-extrabold text-blue-950">3. Tukar Kata Laluan Admin PPD</h3>
-                            <input type="password" id="admin-new-pass-input" minlength="6" required placeholder="Masukkan kata laluan baharu (min. 6 aksara)" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                            <input type="password" id="admin-new-pass-input" minlength="4" required placeholder="Masukkan kata laluan baharu (min. 4 aksara)" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
                             <button type="submit" class="px-4 py-2 bg-amber-500 text-blue-950 font-extrabold rounded-xl">Kemaskini Kata Laluan</button>
                         </form>
                         <hr class="border-slate-100">
@@ -461,8 +517,8 @@
                     </div>
                 </div>
                 <div>
-                    <label class="block font-bold text-slate-700 mb-1">Disediakan Oleh (Nama Penuh) *</label>
-                    <input type="text" id="new-plc-ketua" required class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                    <label class="block font-bold text-slate-700 mb-1">Kata Laluan Baharu (Min. 4 aksara) *</label>
+                    <input type="password" id="reset-admin-newpass" minlength="4" required class="w-full px-3 py-2 border border-slate-300 rounded-xl">
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button type="button" onclick="closeModal('modal-add-plc')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Batal</button>
@@ -781,6 +837,117 @@
         </div>
     </div>
 
+    <!-- MODAL BUKA TUNTUTAN SIJIL BENGKEL / SEMINAR (ADMIN PPD - 24 JAM) -->
+    <div id="modal-add-cert-event" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+            <div class="bg-amber-500 text-blue-950 px-5 py-4 flex items-center justify-between">
+                <h3 class="text-sm font-extrabold">Buka Sesi Tuntutan Sijil Digital (24 Jam)</h3>
+                <button type="button" onclick="closeModal('modal-add-cert-event')" class="p-1.5 hover:bg-black/10 rounded-lg"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <form onsubmit="saveNewCertEvent(event)" class="p-5 space-y-3 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Tajuk Bengkel / Seminar / Kursus *</label>
+                    <input type="text" id="new-ce-title" required placeholder="cth: Bengkel Pentaksiran Prasekolah Daerah Bentong 2027" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Jenis Sijil *</label>
+                        <select id="new-ce-type" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                            <option value="Sijil Penyertaan">Sijil Penyertaan</option>
+                            <option value="Sijil Penghargaan">Sijil Penghargaan</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Tarikh Program *</label>
+                        <input type="text" id="new-ce-date" required placeholder="cth: 22/04/2027" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Tempat / Medium *</label>
+                    <input type="text" id="new-ce-venue" required placeholder="cth: Dewan Seri Zamrud, PPD Bentong" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                </div>
+                <div class="p-3 bg-blue-50 border border-blue-100 rounded-xl text-blue-900">
+                    Tempoh isian guru akan dibuka selama <strong>24 jam</strong> bermula sebaik sahaja disimpan, dan akan <strong>dikunci secara automatik</strong> selepas tamat tempoh.
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-add-cert-event')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Batal</button>
+                    <button type="submit" class="px-4 py-2 bg-amber-500 text-blue-950 text-xs font-extrabold rounded-xl">Buka Tuntutan (24 Jam)</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL GURU TUNTUT SIJIL (ISI BUTIRAN) -->
+    <div id="modal-claim-cert" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+            <div class="bg-blue-950 text-white px-5 py-4 flex items-center justify-between">
+                <h3 class="text-sm font-bold">Isi Butiran Untuk Penjanaan Sijil</h3>
+                <button type="button" onclick="closeModal('modal-claim-cert')" class="p-1.5 hover:bg-white/10 rounded-lg"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <form onsubmit="submitClaimCertificate(event)" class="p-5 space-y-3 text-xs">
+                <input type="hidden" id="claim-ce-id">
+                <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-950">
+                    Sila semak ejaan <strong>Nama Penuh</strong> dan <strong>No. K/P</strong> dengan teliti sebelum menghantar. Sebarang pembetulan selepas tempoh 24 jam hanya boleh dilakukan oleh Admin PPD.
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Program</label>
+                    <input type="text" id="claim-ce-title" readonly class="w-full px-3 py-2 bg-slate-100 border border-slate-200 rounded-xl text-slate-600 font-semibold">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Nama Penuh (Seperti Dalam K/P) *</label>
+                    <input type="text" id="claim-name" required class="w-full px-3 py-2 border border-slate-300 rounded-xl uppercase">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">No. Kad Pengenalan *</label>
+                        <input type="text" id="claim-ic" required placeholder="850412-06-5214" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Emel DELIMa *</label>
+                        <input type="email" id="claim-email" readonly class="w-full px-3 py-2 bg-slate-100 border border-slate-200 rounded-xl text-slate-600">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Nama Sekolah *</label>
+                    <input type="text" id="claim-school" required class="w-full px-3 py-2 border border-slate-300 rounded-xl uppercase">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-claim-cert')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Batal</button>
+                    <button type="submit" class="px-4 py-2 bg-blue-900 text-white text-xs font-bold rounded-xl">Jana Sijil Saya</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL SUNTING NAMA / BUTIRAN SIJIL (ADMIN PPD SAHAJA) -->
+    <div id="modal-edit-cert" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+            <div class="bg-blue-950 text-white px-5 py-4 flex items-center justify-between">
+                <h3 class="text-sm font-bold">Sunting Butiran Sijil (Admin PPD)</h3>
+                <button type="button" onclick="closeModal('modal-edit-cert')" class="p-1.5 hover:bg-white/10 rounded-lg"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <form onsubmit="saveEditedCertificate(event)" class="p-5 space-y-3 text-xs">
+                <input type="hidden" id="edit-cert-id">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Nama Penuh Penerima *</label>
+                    <input type="text" id="edit-cert-name" required class="w-full px-3 py-2 border border-slate-300 rounded-xl uppercase">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">No. Kad Pengenalan</label>
+                    <input type="text" id="edit-cert-ic" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Nama Sekolah *</label>
+                    <input type="text" id="edit-cert-school" required class="w-full px-3 py-2 border border-slate-300 rounded-xl uppercase">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-edit-cert')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Batal</button>
+                    <button type="submit" class="px-4 py-2 bg-emerald-600 text-white text-xs font-bold rounded-xl">Simpan Pembetulan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script>
         // =========================================================================
         // KEADAAN APLIKASI & DATA RASMI PPD BENTONG
@@ -791,9 +958,10 @@
         const state = {
             currentUser: null,
             picPreviewRole: 'taskforce',
-            adminPassword: localStorage.getItem('ppd_bentong_admin_pass') || 'bentong2026',
+            adminPassword: localStorage.getItem('ppd_bentong_admin_pass') || '0000',
             ppdSignatureDataUrl: localStorage.getItem('ppd_bentong_signature') || '',
             taskForceEmails: JSON.parse(localStorage.getItem('ppd_bentong_tf_emails') || '["ppd-c010-cm42@moe-dl.edu.my"]'),
+            takwimMonthIndex: 0, // 0 = Januari 2027 ... 11 = Disember 2027
             hebahan: JSON.parse(localStorage.getItem('ppd_bentong_hebahan') || JSON.stringify([
                 {
                     id: 'heb-1',
@@ -809,6 +977,11 @@
                 }
             ])),
             takwim2027: JSON.parse(localStorage.getItem('ppd_bentong_takwim2027_v2') || '[]'),
+            plcRecords: JSON.parse(localStorage.getItem('ppd_bentong_plc') || '[]'),
+            meetSessions: JSON.parse(localStorage.getItem('ppd_bentong_meet') || '[]'),
+            certEvents: JSON.parse(localStorage.getItem('ppd_bentong_cert_events') || '[]'),
+            certificates: JSON.parse(localStorage.getItem('ppd_bentong_certs') || '[]'),
+            tempPLCPhotos: ['', '', '', ''],
             guruList: JSON.parse(localStorage.getItem('ppd_bentong_guru_v2') || JSON.stringify([
                 { sekolah: 'SEKOLAH JENIS KEBANGSAAN (CINA) BUKIT TINGGI', nama: 'AIK YIN HUI', kelas: 'CEMERLANG', zon: 'ZON KETARI', emel: '', isTaskForce: false },
                 { sekolah: 'SEKOLAH JENIS KEBANGSAAN (CINA) KARAK', nama: 'HO PEI LING', kelas: 'PELANGI', zon: 'ZON KARAK', emel: '', isTaskForce: false },
@@ -834,99 +1007,117 @@
                 { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) CHEMOMOI', nama: 'MAZLINDA BINTI MOHMAD ROZI', kelas: 'NAJIHIN', zon: 'ZON PELANGAI', emel: '', isTaskForce: true },
                 { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) CHEMOMOI', nama: 'NURSHAM SYAZWANI BINTI SABUDIN SAM', kelas: 'SHATIRIN', zon: 'ZON PELANGAI', emel: '', isTaskForce: false },
                 { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) CHEMOMOI', nama: 'SITI FATIMAH NOR BINTI ABDUL MALEK', kelas: "AZKIYA'", zon: 'ZON PELANGAI', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) KAMPUNG SERTIK', nama: 'RASEDAH BINTI ABDUL RASHID', kelas: 'ADNIN', zon: 'ZON KARAK', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) KAMPUNG SERTIK', nama: 'SUHANA BINTI HARUN', kelas: 'SALAM', zon: 'ZON KARAK', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) KEMASUL', nama: 'NUR ATIQA BINTI AB AZIZ', kelas: 'MUMTAZIN', zon: 'ZON BILUT', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) KEMASUL', nama: 'TENGKU NORAZAM BINTI TENGKU AHMAD', kelas: 'FAALIHIN', zon: 'ZON PELANGAI', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) LURAH BILUT', nama: 'HAIDA NADZIRAIZATI BINTI HAIRUDDIN', kelas: 'IBNU KHALDUN', zon: 'ZON BILUT', emel: '', isTaskForce: true },
-                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) LURAH BILUT', nama: 'SITI NURSHAHIRA AINI BINTI MUHAMMAD', kelas: 'IBNU SINA', zon: 'ZON BILUT', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) MEMPAGA 1', nama: 'HALIMAHTUN BINTI MAT LELA', kelas: 'AL FARABI', zon: 'ZON BILUT', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) MEMPAGA 1', nama: 'MOHD QUSYAIRI BIN ZULKIFLI', kelas: 'AL BIRUNI', zon: 'ZON BILUT', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) MEMPAGA 2', nama: 'NAZIFAH BINTI ZAINOL ABIDIN', kelas: 'TABLIGH', zon: 'ZON BILUT', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) MEMPAGA 2', nama: 'NORAZIMAH BINTI JALIL @ AMAT', kelas: 'AMANAH', zon: 'ZON BILUT', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) MEMPAGA 2', nama: 'NORUL SYIFA BINTI MOHD SALEH', kelas: 'SIDDIQ', zon: 'ZON BILUT', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) MEMPAGA 2', nama: 'SHAZILAWANI BINTI ZAINAL ABIDIN', kelas: 'FATHONAH', zon: 'ZON BILUT', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) SG KEMAHAL', nama: 'NURFADILA BINTI CHE` SAT', kelas: 'SINAR', zon: 'ZON PELANGAI', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN BUKIT PIATU', nama: 'ROZIEMARHAYANIE BT RUSLAN', kelas: 'AL KINDI', zon: 'ZON KETARI', emel: '', isTaskForce: true },
-                { sekolah: 'SEKOLAH KEBANGSAAN BUKIT PIATU', nama: 'SITI NURFARAHANA BINTI JAUHARI', kelas: 'AL RAZI', zon: 'ZON KETARI', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN JAMBU RIAS', nama: 'ROSMALINDA BINTI HASSAN', kelas: 'PINTAR', zon: 'ZON KARAK', emel: '', isTaskForce: true },
-                { sekolah: 'SEKOLAH KEBANGSAAN JANDA BAIK', nama: 'DAVIANA SEA', kelas: 'TUNAS WAWASAN', zon: 'ZON KETARI', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN KAMPUNG SHAFIE', nama: 'ROHAIZAWATI BINTI RUSLY', kelas: 'TUNAS WAWASAN', zon: 'ZON PELANGAI', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN KARAK', nama: 'ROHAYA BINTI MOHAMED', kelas: 'IBNU KHALDUN', zon: 'ZON KARAK', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN KARAK', nama: 'ROZITA BINTI PAK WAN CHEK', kelas: 'IBNU RUSYD', zon: 'ZON KARAK', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN KARAK', nama: 'SHAARI BIN OTHMAN', kelas: 'IBNU SINA', zon: 'ZON KARAK', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN LEBU', nama: 'MOHD DANIEL ADHA BIN MOHD NAZRI', kelas: 'MUTIARA', zon: 'ZON BILUT', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN LEBU', nama: 'SURYATI BINTI MANSOR', kelas: 'DELIMA', zon: 'ZON BILUT', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN LENTANG', nama: 'MUHAMMAD ASYRAF FANSURIE BIN MOHD SAPRI', kelas: 'AS-SYAFIE', zon: 'ZON KETARI', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN PELANGAI', nama: 'NOR ANIS BINTI ROS', kelas: 'TUNAS GEMILANG', zon: 'ZON PELANGAI', emel: '', isTaskForce: true },
-                { sekolah: 'SEKOLAH KEBANGSAAN SG MARONG', nama: 'NOOR LIDA BT ABD JAMIL', kelas: 'MUTIARA', zon: 'ZON BANDAR', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN SG MARONG', nama: 'NORHAYATI BINTI YAACOB', kelas: 'TUNAS PERMATA (INTEGRASI)', zon: 'ZON BANDAR', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN SG MARONG', nama: 'SITI NUR AFIZAH BINTI ABDUL RASHID', kelas: 'INTAN', zon: 'ZON BANDAR', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN SIMPANG PELANGAI', nama: 'NUR FATIN NAJIHA BINTI YAHAYA', kelas: 'PERMATA BESTARI', zon: 'ZON PELANGAI', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN SRI LAYANG', nama: 'MOHD MAS AIMAN BIN MASRY', kelas: 'BESTARI', zon: 'ZON KETARI', emel: '', isTaskForce: true },
-                { sekolah: 'SEKOLAH KEBANGSAAN SRI LAYANG', nama: 'SITI NURJANNAH BINTI ADNAN', kelas: 'GEMILANG', zon: 'ZON KETARI', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN SULAIMAN', nama: 'NOR HASLIZAN BINTI ISHAK', kelas: 'AL-SUFI', zon: 'ZON BANDAR', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN SULAIMAN', nama: 'NURUL AFIAH BINTI MAT KANDAR', kelas: 'AL KINDI', zon: 'ZON BANDAR', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN SULAIMAN', nama: 'ROGAYAH BINTI YAHYA', kelas: 'AL JAHIZ', zon: 'ZON BANDAR', emel: '', isTaskForce: true },
-                { sekolah: 'SEKOLAH KEBANGSAAN SUNGAI DUA', nama: 'ANIE A/P THAN II', kelas: 'MUTIARA', zon: 'ZON KARAK', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN TUANKU FATIMAH', nama: 'FARAHATUN NAILAH BINTI MANSOR', kelas: 'ADNIN', zon: 'ZON BANDAR', emel: '', isTaskForce: false },
-                { sekolah: 'SEKOLAH KEBANGSAAN TUANKU FATIMAH', nama: 'MUZIYANI BINTI ABDUL MULOK', kelas: 'FIRDAUS', zon: 'ZON BANDAR', emel: '', isTaskForce: false }
-            ])),
-            plcRecords: JSON.parse(localStorage.getItem('ppd_bentong_plc') || JSON.stringify([
-                {
-                    id: 'plc-2026-1',
-                    year: 2026,
-                    zon: 'ZON BILUT',
-                    tarikh: '27/07/2026',
-                    masa: '2:30 Petang',
-                    tempat: 'SK Felda Mempaga 2',
-                    tajuk: 'Perkongsian Ilmu Guru Prasekolah PLC Zon Bilut',
-                    penceramah: 'Puan Shazilawani binti Zainal Abidin',
-                    objektif: 'Meningkatkan kemahiran pedagogi bersepadu guru prasekolah zon.',
-                    attendees: ['HAIDA NADZIRAIZATI BINTI HAIRUDDIN', 'NEERMALA A/P DORAISAMY'],
-                    photos: [],
-                    ketua: 'Team Task Force Zon Bilut'
-                }
-            ])),
-            meetSessions: JSON.parse(localStorage.getItem('ppd_bentong_meet') || JSON.stringify([
-                { id: 'meet-1', title: 'Taklimat Awal Tahun & Penyelarasan Takwim Prasekolah 2027', date: '14/01/2027', time: '2:30 Petang', target: 'Semua Guru Prasekolah Daerah Bentong' }
-            ])),
-            certificates: JSON.parse(localStorage.getItem('ppd_bentong_certs') || JSON.stringify([
-                {
-                    id: 'cert-1',
-                    year: 2027,
-                    type: 'Sijil Penghargaan',
-                    recipientName: 'Marziyana binti Awang',
-                    recipientEmail: 'ppd-c010-cm42@moe-dl.edu.my',
-                    recipientIc: '791212-06-5118',
-                    school: 'Pejabat Pendidikan Daerah Bentong',
-                    role: 'PIC Prasekolah Pembelajaran',
-                    program: 'Penyelarasan Laman Akses Prasekolah Daerah Bentong 2027',
-                    date: '14 Januari 2027',
-                    venue: 'Pejabat Pendidikan Daerah Bentong'
-                }
-            ])),
-            tempPLCPhotos: ['', '', '', '']
+                { sekolah: 'SEKOLAH KEBANGSAAN (FELDA) KAMPUNG SERTIK', nama: 'RASEDAH BINTI ABDUL RASHID', kelas: 'ADNIN', zon: 'ZON KARAK', emel: '', isTaskForce: false }
+            ]))
         };
-
-        // =========================================================================
-        // NOTIFIKASI TOAST & MODAL
-        // =========================================================================
-        function showToast(message, type = 'info') {
-            const toast = document.createElement('div');
-            const bg = type === 'error' ? 'bg-rose-600' : type === 'success' ? 'bg-emerald-600' : 'bg-blue-950';
-            toast.className = `fixed bottom-5 right-5 z-50 ${bg} text-white px-4 py-3 rounded-xl shadow-xl text-xs font-semibold max-w-sm transition-opacity duration-300`;
-            toast.textContent = message;
-            document.body.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                setTimeout(() => toast.remove(), 300);
-            }, 3200);
-        }
 
         function openModal(id) {
             const el = document.getElementById(id);
             if (el) el.classList.remove('hidden');
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            const bg = type === 'success' ? 'bg-emerald-600' : type === 'error' ? 'bg-rose-600' : 'bg-blue-900';
+            toast.className = `fixed bottom-5 right-5 z-50 ${bg} text-white px-4 py-3 rounded-xl shadow-xl text-xs font-bold max-w-sm`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3500);
+        }
+
+        const TAKWIM_MONTHS = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
+
+        function changeTakwimMonth(delta) {
+            state.takwimMonthIndex = (state.takwimMonthIndex + delta + 12) % 12;
+            renderTakwim2027();
+        }
+
+        function parseTakwimDay(dateStr) {
+            if (!dateStr) return null;
+            const match = String(dateStr).match(/(\d{1,2})\s*[\/\-]/);
+            if (match) {
+                const d = parseInt(match[1], 10);
+                if (d >= 1 && d <= 31) return d;
+            }
+            const firstNum = String(dateStr).match(/^(\d{1,2})\b/);
+            if (firstNum) {
+                const d = parseInt(firstNum[1], 10);
+                if (d >= 1 && d <= 31) return d;
+            }
+            return null;
+        }
+
+        function renderTakwim2027() {
+            const monthName = TAKWIM_MONTHS[state.takwimMonthIndex];
+            const headingEl = document.getElementById('takwim-calendar-heading');
+            const listLabelEl = document.getElementById('takwim-list-month-label');
+            const gridEl = document.getElementById('takwim-calendar-grid');
+            const container = document.getElementById('takwim-list');
+            const isAdmin = state.currentUser && state.currentUser.role === 'admin';
+
+            if (headingEl) headingEl.textContent = `${monthName} 2027`;
+            if (listLabelEl) listLabelEl.textContent = `${monthName} 2027`;
+
+            // Tapis acara mengikut bulan yang dipilih
+            const monthEvents = state.takwim2027.filter(item => item.month === monthName);
+
+            // Bina grid kalendar bulanan bagi tahun 2027
+            if (gridEl) {
+                const firstDay = new Date(2027, state.takwimMonthIndex, 1).getDay(); // 0 = Ahad
+                const daysInMonth = new Date(2027, state.takwimMonthIndex + 1, 0).getDate();
+                let cellsHtml = '';
+
+                // Kotak kosong sebelum 1hb
+                for (let i = 0; i < firstDay; i++) {
+                    cellsHtml += `<div class="min-h-[82px] bg-slate-50/70 rounded-xl border border-slate-100"></div>`;
+                }
+
+                // Kotak hari 1hb hingga akhir bulan
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dayEvents = monthEvents.filter(ev => parseTakwimDay(ev.date) === day);
+                    const hasEvents = dayEvents.length > 0;
+                    cellsHtml += `
+                        <div class="min-h-[82px] p-1.5 rounded-xl border ${hasEvents ? 'bg-indigo-50/50 border-indigo-200' : 'bg-white border-slate-200'} flex flex-col gap-1">
+                            <span class="text-[11px] font-bold ${hasEvents ? 'text-indigo-800' : 'text-slate-600'}">${day}</span>
+                            <div class="space-y-1 overflow-hidden">
+                                ${dayEvents.map(ev => `
+                                    <div title="${ev.title} (${ev.venue})" class="px-1.5 py-0.5 bg-indigo-700 text-white text-[9px] font-semibold rounded leading-tight truncate">
+                                        ${ev.title}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+                gridEl.innerHTML = cellsHtml;
+            }
+
+            if (!monthEvents.length) {
+                container.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-6 text-center text-xs text-slate-500 border border-slate-200 space-y-1">
+                    <p class="font-bold text-slate-700">Tiada acara dijadualkan bagi bulan ${monthName} 2027.</p>
+                    <p>${isAdmin ? 'Klik butang "+ Tambah Acara Takwim 2027" di atas untuk memasukkan acara baharu.' : 'Sila semak bulan lain menggunakan butang navigasi kalendar di atas.'}</p>
+                </div>`;
+                if (window.lucide) lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = monthEvents.map(item => `
+                <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200 flex flex-col justify-between gap-2">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-[10px] font-bold">
+                            <span class="px-2.5 py-0.5 bg-indigo-50 text-indigo-800 rounded-full">${item.month} 2027</span>
+                            <span class="text-slate-500">${item.date}</span>
+                        </div>
+                        <h3 class="text-sm font-extrabold text-blue-950">${item.title}</h3>
+                        <p class="text-[11px] text-slate-600"><strong>Kategori:</strong> ${item.category}</p>
+                        <p class="text-[11px] text-slate-600"><strong>Sasaran:</strong> ${item.target}</p>
+                        <p class="text-[11px] text-slate-600"><strong>Tempat:</strong> ${item.venue}</p>
+                    </div>
+                    ${isAdmin ? `<div class="pt-2 border-t border-slate-100 flex justify-end">
+                        <button type="button" onclick="deleteTakwimItem('${item.id}')" class="text-[11px] font-bold text-rose-600 hover:underline">Padam Acara</button>
+                    </div>` : ''}
+                </div>
+            `).join('');
             if (window.lucide) lucide.createIcons();
         }
 
@@ -1043,6 +1234,29 @@
             renderAllSections();
         }
 
+        function toggleAdminPreviewMode() {
+            if (!state.currentUser) return;
+            const btn = document.getElementById('btn-admin-preview-guru');
+            if (!state.currentUser.isRealAdmin) {
+                state.currentUser.isRealAdmin = true;
+            }
+            if (state.currentUser.role === 'admin') {
+                state.currentUser.role = 'guru';
+                btn.innerHTML = '<i data-lucide="shield-check" class="w-3.5 h-3.5"></i><span>Kembali ke Admin PPD</span>';
+                btn.className = 'px-3 py-2 bg-blue-800 hover:bg-blue-700 text-white font-bold rounded-xl shadow-xs transition flex items-center gap-1';
+                switchTab('hebahan');
+                showToast('Pratonton: Anda kini melihat paparan sebenar Guru Prasekolah.', 'info');
+            } else {
+                state.currentUser.role = 'admin';
+                btn.innerHTML = '<i data-lucide="eye" class="w-3.5 h-3.5"></i><span>Lihat Paparan Guru</span>';
+                btn.className = 'px-3 py-2 bg-amber-400 hover:bg-amber-300 text-blue-950 font-bold rounded-xl shadow-xs transition flex items-center gap-1';
+                showToast('Kembali ke mod penuh Admin PPD.', 'success');
+            }
+            applyRolePermissions();
+            renderAllSections();
+            if (window.lucide) lucide.createIcons();
+        }
+
         function enterDashboard() {
             document.getElementById('auth-gate').classList.add('hidden');
             document.getElementById('app-shell').classList.remove('hidden');
@@ -1053,6 +1267,16 @@
                 picBar.classList.remove('hidden');
             } else {
                 picBar.classList.add('hidden');
+            }
+
+            const adminPreviewBtn = document.getElementById('btn-admin-preview-guru');
+            if (adminPreviewBtn) {
+                if (state.currentUser.role === 'admin') {
+                    state.currentUser.isRealAdmin = true;
+                    adminPreviewBtn.classList.remove('hidden');
+                } else if (!state.currentUser.isRealAdmin) {
+                    adminPreviewBtn.classList.add('hidden');
+                }
             }
 
             applyRolePermissions();
@@ -1191,6 +1415,7 @@
 
         function renderPLCList() {
             const container = document.getElementById('plc-list');
+            if (!container) return;
             const isAdmin = state.currentUser && state.currentUser.role === 'admin';
             // Sembunyikan rekod tahun 2026 daripada bukan Admin
             const visibleRecords = isAdmin ? state.plcRecords : state.plcRecords.filter(r => r.year >= 2027);
@@ -1250,25 +1475,51 @@
             event.preventDefault();
             const checked = Array.from(document.querySelectorAll('.plc-attendee-chk:checked')).map(c => c.value);
             const newId = 'plc-' + Date.now();
+            const zon = document.getElementById('new-plc-zon').value;
+            const tarikh = document.getElementById('new-plc-tarikh').value.trim();
+            const tempat = document.getElementById('new-plc-tempat').value.trim();
+            const tajuk = document.getElementById('new-plc-tajuk').value.trim();
+
             state.plcRecords.unshift({
                 id: newId,
                 year: 2027,
-                zon: document.getElementById('new-plc-zon').value,
-                tarikh: document.getElementById('new-plc-tarikh').value.trim(),
+                zon,
+                tarikh,
                 masa: document.getElementById('new-plc-masa').value.trim(),
-                tempat: document.getElementById('new-plc-tempat').value.trim(),
+                tempat,
                 penceramah: document.getElementById('new-plc-penceramah').value.trim() || '-',
-                tajuk: document.getElementById('new-plc-tajuk').value.trim(),
+                tajuk,
                 objektif: document.getElementById('new-plc-objektif').value.trim(),
                 attendees: checked,
                 photos: state.tempPLCPhotos.filter(Boolean),
                 ketua: document.getElementById('new-plc-ketua').value.trim()
             });
             localStorage.setItem('ppd_bentong_plc', JSON.stringify(state.plcRecords));
+
+            // Penjanaan Sijil PLC Automatik untuk semua guru yang ditanda hadir
+            checked.forEach(namaGuru => {
+                const guruInfo = state.guruList.find(g => g.nama === namaGuru);
+                state.certificates.unshift({
+                    id: 'cert-plc-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+                    year: 2027,
+                    type: 'Sijil Penyertaan',
+                    recipientName: namaGuru,
+                    recipientEmail: (guruInfo && guruInfo.emel) ? guruInfo.emel : '',
+                    recipientIc: (guruInfo && guruInfo.ic) ? guruInfo.ic : '',
+                    school: (guruInfo && guruInfo.sekolah) ? guruInfo.sekolah : zon,
+                    role: 'PESERTA PLC',
+                    program: tajuk,
+                    date: tarikh,
+                    venue: tempat
+                });
+            });
+            localStorage.setItem('ppd_bentong_certs', JSON.stringify(state.certificates));
+
             closeModal('modal-add-plc');
             renderPLCList();
+            renderCertificates();
             openPLCDetailModal(newId);
-            showToast('Laporan OPR PLC berjaya dijana.', 'success');
+            showToast(`Laporan OPR dihantar & ${checked.length} Sijil PLC telah dijana secara automatik!`, 'success');
         }
 
         function openPLCDetailModal(plcId) {
@@ -1293,12 +1544,14 @@
 
         function renderOwnProfile() {
             if (!state.currentUser || state.currentUser.role === 'admin') return;
-            const day = new Date().getDate();
-            const isOpen = day >= 1 && day <= 15;
             const banner = document.getElementById('profil-timeline-banner');
             const btn = document.getElementById('btn-save-profil');
+            const emelEl = document.getElementById('profil-emel');
+            if (!banner || !btn || !emelEl) return;
+            const day = new Date().getDate();
+            const isOpen = day >= 1 && day <= 15;
 
-            document.getElementById('profil-emel').value = state.currentUser.email;
+            emelEl.value = state.currentUser.email;
             document.getElementById('profil-nama').value = state.currentUser.nama;
             document.getElementById('profil-sekolah').value = state.currentUser.sekolah;
             document.getElementById('profil-kelas').value = state.currentUser.kelas;
@@ -1403,11 +1656,52 @@
         }
 
         function renderCertificates() {
+            const eventsContainer = document.getElementById('cert-events-list');
             const container = document.getElementById('sijil-list');
             const isAdmin = state.currentUser && state.currentUser.role === 'admin';
             const userEmail = state.currentUser ? state.currentUser.email.toLowerCase() : '';
+            const now = Date.now();
 
-            // Guru hanya boleh melihat dan memuat turun sijil diri sendiri sahaja
+            // 1. Paparan Sesi Tuntutan Sijil Bengkel/Seminar (24 Jam)
+            if (eventsContainer) {
+                if (!state.certEvents.length) {
+                    eventsContainer.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-5 text-center text-xs text-slate-500 border border-slate-200">${isAdmin ? 'Belum ada sesi tuntutan sijil dibuka. Klik "+ Buka Tuntutan Sijil (24 Jam)" untuk bermula.' : 'Tiada sesi tuntutan sijil bengkel atau seminar yang sedang dibuka buat masa ini.'}</div>`;
+                } else {
+                    eventsContainer.innerHTML = state.certEvents.map(ev => {
+                        const isExpired = now > ev.expiresAt;
+                        const isLocked = ev.manualLocked || isExpired;
+                        const hoursLeft = Math.max(0, Math.ceil((ev.expiresAt - now) / (1000 * 60 * 60)));
+                        const statusBadge = isLocked
+                            ? '<span class="px-2.5 py-0.5 bg-rose-50 text-rose-700 text-[10px] font-bold rounded-full">DIKUNCI</span>'
+                            : `<span class="px-2.5 py-0.5 bg-emerald-50 text-emerald-700 text-[10px] font-bold rounded-full">DIBUKA (${hoursLeft} jam lagi)</span>`;
+
+                        return `
+                            <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200 flex flex-col justify-between gap-3">
+                                <div class="space-y-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="px-2.5 py-0.5 bg-blue-50 text-blue-900 text-[10px] font-bold rounded-full">${ev.type}</span>
+                                        ${statusBadge}
+                                    </div>
+                                    <h3 class="text-sm font-extrabold text-blue-950">${ev.title}</h3>
+                                    <p class="text-[11px] text-slate-500">${ev.date} &bull; ${ev.venue}</p>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    ${!isLocked
+                                        ? `<button type="button" onclick="openClaimCertModal('${ev.id}')" class="flex-1 py-2 bg-blue-900 hover:bg-blue-950 text-white text-xs font-bold rounded-xl transition">Tuntut Sijil (Isi Butiran)</button>`
+                                        : `<button type="button" disabled class="flex-1 py-2 bg-slate-200 text-slate-500 text-xs font-bold rounded-xl cursor-not-allowed">Tempoh Tuntutan Dikunci</button>`
+                                    }
+                                    ${isAdmin
+                                        ? `<button type="button" onclick="toggleCertEventLock('${ev.id}')" class="px-3 py-2 ${isLocked ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'} text-xs font-bold rounded-xl transition">${isLocked ? 'Buka Kunci 24 Jam' : 'Kunci Sekarang'}</button>`
+                                        : ''
+                                    }
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            // 2. Paparan Sijil Digital Yang Telah Dijana (Guru hanya lihat milik sendiri)
             const visibleCerts = isAdmin
                 ? state.certificates
                 : state.certificates.filter(c => c.recipientEmail.toLowerCase() === userEmail && c.year >= 2027);
@@ -1424,12 +1718,142 @@
                         <h3 class="text-sm font-extrabold text-blue-950">${cert.program}</h3>
                         <p class="text-xs text-slate-600">Penerima: <strong>${cert.recipientName}</strong> (${cert.role})</p>
                         <p class="text-[11px] text-slate-500">${cert.date} &bull; ${cert.venue}</p>
+                        ${cert.recipientEmail ? `<p class="text-[10px] text-blue-700 font-medium">${cert.recipientEmail}</p>` : ''}
                     </div>
-                    <button type="button" onclick="openCertificateModal('${cert.id}')" class="w-full py-2 bg-blue-900 hover:bg-blue-950 text-white text-xs font-bold rounded-xl transition">
-                        Papar &amp; Muat Turun Sijil A4
-                    </button>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="openCertificateModal('${cert.id}')" class="flex-1 py-2 bg-blue-900 hover:bg-blue-950 text-white text-xs font-bold rounded-xl transition">
+                            Papar &amp; Muat Turun A4
+                        </button>
+                        ${isAdmin ? `
+                            <button type="button" onclick="openEditCertModal('${cert.id}')" class="px-3 py-2 bg-amber-500 hover:bg-amber-600 text-blue-950 text-xs font-bold rounded-xl transition">
+                                Sunting Nama
+                            </button>
+                            <button type="button" onclick="sendCertToEmail('${cert.id}')" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition">
+                                Hantar Emel
+                            </button>
+                        ` : ''}
+                    </div>
                 </div>
             `).join('');
+        }
+
+        function saveNewCertEvent(event) {
+            event.preventDefault();
+            const newEvent = {
+                id: 'ce-' + Date.now(),
+                title: document.getElementById('new-ce-title').value.trim(),
+                type: document.getElementById('new-ce-type').value,
+                date: document.getElementById('new-ce-date').value.trim(),
+                venue: document.getElementById('new-ce-venue').value.trim(),
+                expiresAt: Date.now() + 24 * 60 * 60 * 1000,
+                manualLocked: false
+            };
+            state.certEvents.unshift(newEvent);
+            localStorage.setItem('ppd_bentong_cert_events', JSON.stringify(state.certEvents));
+            event.target.reset();
+            closeModal('modal-add-cert-event');
+            renderCertificates();
+            showToast('Sesi tuntutan sijil dibuka selama 24 jam.', 'success');
+        }
+
+        function toggleCertEventLock(eventId) {
+            const ev = state.certEvents.find(e => e.id === eventId);
+            if (!ev) return;
+            const currentlyLocked = ev.manualLocked || Date.now() > ev.expiresAt;
+            if (currentlyLocked) {
+                ev.manualLocked = false;
+                ev.expiresAt = Date.now() + 24 * 60 * 60 * 1000;
+                showToast('Kunci dibuka semula untuk tempoh 24 jam.', 'success');
+            } else {
+                ev.manualLocked = true;
+                showToast('Sesi tuntutan sijil telah dikunci oleh Admin PPD.', 'info');
+            }
+            localStorage.setItem('ppd_bentong_cert_events', JSON.stringify(state.certEvents));
+            renderCertificates();
+        }
+
+        function openClaimCertModal(eventId) {
+            const ev = state.certEvents.find(e => e.id === eventId);
+            if (!ev) return;
+            document.getElementById('claim-ce-id').value = ev.id;
+            document.getElementById('claim-ce-title').value = ev.title;
+            document.getElementById('claim-name').value = state.currentUser ? state.currentUser.nama : '';
+            document.getElementById('claim-email').value = state.currentUser ? state.currentUser.email : '';
+            document.getElementById('claim-school').value = state.currentUser ? state.currentUser.sekolah : '';
+            document.getElementById('claim-ic').value = '';
+            openModal('modal-claim-cert');
+        }
+
+        function submitClaimCertificate(event) {
+            event.preventDefault();
+            const evId = document.getElementById('claim-ce-id').value;
+            const ev = state.certEvents.find(e => e.id === evId);
+            if (!ev || ev.manualLocked || Date.now() > ev.expiresAt) {
+                showToast('Tempoh tuntutan sijil ini telah dikunci.', 'error');
+                closeModal('modal-claim-cert');
+                renderCertificates();
+                return;
+            }
+            const newCert = {
+                id: 'cert-' + Date.now(),
+                year: 2027,
+                type: ev.type,
+                recipientName: document.getElementById('claim-name').value.trim().toUpperCase(),
+                recipientEmail: document.getElementById('claim-email').value.trim().toLowerCase(),
+                recipientIc: document.getElementById('claim-ic').value.trim(),
+                school: document.getElementById('claim-school').value.trim().toUpperCase(),
+                role: 'PESERTA',
+                program: ev.title,
+                date: ev.date,
+                venue: ev.venue
+            };
+            state.certificates.unshift(newCert);
+            localStorage.setItem('ppd_bentong_certs', JSON.stringify(state.certificates));
+            closeModal('modal-claim-cert');
+            renderCertificates();
+            openCertificateModal(newCert.id);
+            showToast('Sijil anda berjaya dijana dan direkodkan untuk emel DELIMa anda.', 'success');
+        }
+
+        function openEditCertModal(certId) {
+            const cert = state.certificates.find(c => c.id === certId);
+            if (!cert) return;
+            document.getElementById('edit-cert-id').value = cert.id;
+            document.getElementById('edit-cert-name').value = cert.recipientName;
+            document.getElementById('edit-cert-ic').value = cert.recipientIc || '';
+            document.getElementById('edit-cert-school').value = cert.school;
+            openModal('modal-edit-cert');
+        }
+
+        function saveEditedCertificate(event) {
+            event.preventDefault();
+            const certId = document.getElementById('edit-cert-id').value;
+            const cert = state.certificates.find(c => c.id === certId);
+            if (!cert) return;
+            cert.recipientName = document.getElementById('edit-cert-name').value.trim().toUpperCase();
+            cert.recipientIc = document.getElementById('edit-cert-ic').value.trim();
+            cert.school = document.getElementById('edit-cert-school').value.trim().toUpperCase();
+            localStorage.setItem('ppd_bentong_certs', JSON.stringify(state.certificates));
+            closeModal('modal-edit-cert');
+            renderCertificates();
+            showToast('Butiran sijil berjaya dikemas kini oleh Admin PPD.', 'success');
+        }
+
+        function sendCertToEmail(certId) {
+            const cert = state.certificates.find(c => c.id === certId);
+            if (!cert) return;
+            const subject = encodeURIComponent(`${cert.type}: ${cert.program}`);
+            const body = encodeURIComponent(
+                `Assalamualaikum / Salam Sejahtera ${cert.recipientName},\n\n` +
+                `Sijil digital anda bagi program berikut telah dijana:\n` +
+                `Program: ${cert.program}\n` +
+                `Tarikh: ${cert.date}\n` +
+                `Tempat: ${cert.venue}\n\n` +
+                `Sila log masuk ke Laman Akses Prasekolah (Pembelajaran) PPD Bentong menggunakan emel DELIMa anda untuk memuat turun atau mencetak sijil rasmi A4.\n\n` +
+                `Sekian, terima kasih.\nUnit Pemulihan Khas, PPD Bentong`
+            );
+            window.open(`mailto:${cert.recipientEmail || ''}?subject=${subject}&body=${body}`, '_blank');
+            showToast('Draf penghantaran emel DELIMa dibuka.', 'info');
         }
 
         function openCertificateModal(certId) {
