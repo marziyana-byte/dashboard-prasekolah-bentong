@@ -255,6 +255,13 @@
                     <!-- Grid Kalendar -->
                     <div class="overflow-x-auto">
                         <div class="min-w-[640px]">
+                            <!-- Petunjuk Warna Cuti -->
+                            <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-700 mb-3 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                                <span class="font-bold text-blue-950">Petunjuk Warna:</span>
+                                <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-yellow-200 border border-yellow-400 inline-block"></span> Cuti Sekolah (Kumpulan B)</span>
+                                <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-sky-200 border border-sky-400 inline-block"></span> Cuti Umum (Pahang)</span>
+                                <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-pink-200 border border-pink-400 inline-block"></span> Cuti Tambahan KPM</span>
+                            </div>
                             <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-slate-600 mb-1">
                                 <div class="py-2 bg-slate-50 rounded-lg">Ahd</div>
                                 <div class="py-2 bg-slate-50 rounded-lg">Isn</div>
@@ -1027,6 +1034,80 @@
 
         const TAKWIM_MONTHS = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
 
+        // Data Cuti Rasmi Tahun 2027 (Kumpulan B & Negeri Pahang)
+        // Keutamaan warna jika bertindih pada hari sama: Cuti Tambahan KPM (Pink) > Cuti Umum (Biru) > Cuti Sekolah (Kuning)
+        function getHolidayInfo2027(monthIndex, day) {
+            const key = `${monthIndex + 1}-${day}`;
+            const holidays = {
+                // JANUARI
+                '1-1': { type: 'umum', label: 'Tahun Baharu' },
+                '1-2': { type: 'sekolah', label: 'Cuti Akhir Tahun 2026' },
+                '1-3': { type: 'sekolah', label: 'Cuti Akhir Tahun 2026' },
+                // FEBRUARI
+                '2-5': { type: 'tambahan', label: 'Cuti Tambahan KPM (TBC)' },
+                '2-6': { type: 'umum', label: 'Tahun Baharu Cina' },
+                '2-7': { type: 'umum', label: 'Tahun Baharu Cina (Hari 2)' },
+                '2-8': { type: 'umum', label: 'Cuti Ganti TBC' },
+                '2-9': { type: 'tambahan', label: 'Cuti Tambahan KPM (TBC)' },
+                '2-10': { type: 'tambahan', label: 'Cuti Tambahan KPM (TBC)' },
+                '2-11': { type: 'tambahan', label: 'Cuti Tambahan KPM (TBC)' },
+                '2-12': { type: 'tambahan', label: 'Cuti Tambahan KPM (TBC)' },
+                '2-24': { type: 'umum', label: 'Nuzul Al-Quran' },
+                // MAC (Cuti Penggal 1: 6-14 Mac)
+                '3-6': { type: 'sekolah', label: 'Cuti Penggal 1' },
+                '3-7': { type: 'sekolah', label: 'Cuti Penggal 1' },
+                '3-8': { type: 'sekolah', label: 'Cuti Penggal 1' },
+                '3-9': { type: 'sekolah', label: 'Cuti Penggal 1' },
+                '3-10': { type: 'umum', label: 'Hari Raya Aidilfitri' },
+                '3-11': { type: 'umum', label: 'Hari Raya Aidilfitri (Hari 2)' },
+                '3-12': { type: 'sekolah', label: 'Cuti Penggal 1' },
+                '3-13': { type: 'sekolah', label: 'Cuti Penggal 1' },
+                '3-14': { type: 'sekolah', label: 'Cuti Penggal 1' },
+                // MEI
+                '5-1': { type: 'umum', label: 'Hari Pekerja' },
+                '5-17': { type: 'umum', label: 'Hari Raya Aidiladha' },
+                '5-18': { type: 'tambahan', label: 'Cuti Tambahan KPM (Aidiladha)' },
+                '5-19': { type: 'tambahan', label: 'Cuti Tambahan KPM (Aidiladha)' },
+                '5-20': { type: 'umum', label: 'Hari Wesak' },
+                '5-21': { type: 'tambahan', label: 'Cuti Tambahan KPM (Wesak)' },
+                '5-22': { type: 'umum', label: 'Hari Hol Pahang' },
+                // JUN
+                '6-6': { type: 'umum', label: 'Awal Muharam' },
+                '6-7': { type: 'umum', label: 'Keputeraan YDP Agong' },
+                '6-8': { type: 'umum', label: 'Cuti Ganti Awal Muharam' },
+                // JULAI
+                '7-30': { type: 'umum', label: 'Keputeraan Sultan Pahang' },
+                // OGOS
+                '8-15': { type: 'umum', label: 'Maulidur Rasul' },
+                '8-16': { type: 'umum', label: 'Cuti Ganti Maulidur Rasul' },
+                '8-31': { type: 'umum', label: 'Hari Kebangsaan' },
+                // SEPTEMBER
+                '9-16': { type: 'umum', label: 'Hari Malaysia' },
+                // OKTOBER
+                '10-27': { type: 'tambahan', label: 'Cuti Tambahan KPM (Deepavali)' },
+                '10-28': { type: 'umum', label: 'Hari Deepavali' },
+                '10-29': { type: 'tambahan', label: 'Cuti Tambahan KPM (Deepavali)' },
+                // DISEMBER
+                '12-25': { type: 'umum', label: 'Hari Krismas' }
+            };
+
+            if (holidays[key]) return holidays[key];
+
+            // Cuti Pertengahan Tahun Kumpulan B: 22 Mei – 6 Jun 2027
+            if ((monthIndex === 4 && day >= 22) || (monthIndex === 5 && day <= 6)) {
+                return { type: 'sekolah', label: 'Cuti Pertengahan Tahun' };
+            }
+            // Cuti Penggal 2 Kumpulan B: 28 Ogos – 5 September 2027
+            if ((monthIndex === 7 && day >= 28) || (monthIndex === 8 && day <= 5)) {
+                return { type: 'sekolah', label: 'Cuti Penggal 2' };
+            }
+            // Cuti Akhir Persekolahan 2027 Kumpulan B: 4 – 31 Disember 2027
+            if (monthIndex === 11 && day >= 4) {
+                return { type: 'sekolah', label: 'Cuti Akhir Persekolahan' };
+            }
+            return null;
+        }
+
         function changeTakwimMonth(delta) {
             state.takwimMonthIndex = (state.takwimMonthIndex + delta + 12) % 12;
             renderTakwim2027();
@@ -1076,9 +1157,35 @@
                 for (let day = 1; day <= daysInMonth; day++) {
                     const dayEvents = monthEvents.filter(ev => parseTakwimDay(ev.date) === day);
                     const hasEvents = dayEvents.length > 0;
+                    const holiday = getHolidayInfo2027(state.takwimMonthIndex, day);
+
+                    let cellClasses = 'bg-white border-slate-200';
+                    let dayNumClasses = 'text-slate-700';
+                    let holidayBadge = '';
+
+                    if (holiday) {
+                        if (holiday.type === 'sekolah') {
+                            cellClasses = 'bg-yellow-200 border-yellow-400';
+                            dayNumClasses = 'text-yellow-950';
+                            holidayBadge = `<div class="text-[9px] font-bold text-yellow-950 leading-tight">${holiday.label}</div>`;
+                        } else if (holiday.type === 'umum') {
+                            cellClasses = 'bg-sky-200 border-sky-400';
+                            dayNumClasses = 'text-sky-950';
+                            holidayBadge = `<div class="text-[9px] font-bold text-sky-950 leading-tight">${holiday.label}</div>`;
+                        } else if (holiday.type === 'tambahan') {
+                            cellClasses = 'bg-pink-200 border-pink-400';
+                            dayNumClasses = 'text-pink-950';
+                            holidayBadge = `<div class="text-[9px] font-bold text-pink-950 leading-tight">${holiday.label}</div>`;
+                        }
+                    } else if (hasEvents) {
+                        cellClasses = 'bg-indigo-50/60 border-indigo-300';
+                        dayNumClasses = 'text-indigo-900';
+                    }
+
                     cellsHtml += `
-                        <div class="min-h-[82px] p-1.5 rounded-xl border ${hasEvents ? 'bg-indigo-50/50 border-indigo-200' : 'bg-white border-slate-200'} flex flex-col gap-1">
-                            <span class="text-[11px] font-bold ${hasEvents ? 'text-indigo-800' : 'text-slate-600'}">${day}</span>
+                        <div class="min-h-[88px] p-1.5 rounded-xl border ${cellClasses} flex flex-col gap-1">
+                            <span class="text-[11px] font-extrabold ${dayNumClasses}">${day}</span>
+                            ${holidayBadge}
                             <div class="space-y-1 overflow-hidden">
                                 ${dayEvents.map(ev => `
                                     <div title="${ev.title} (${ev.venue})" class="px-1.5 py-0.5 bg-indigo-700 text-white text-[9px] font-semibold rounded leading-tight truncate">
